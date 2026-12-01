@@ -19,3 +19,12 @@ COPY backend-php/composer.json backend-php/composer.lock ./
 
 # Instala as dependências PHP do projeto
 RUN composer install --no-dev --prefer-dist --no-interaction
+
+# Copia o código-fonte do backend para a imagem
+COPY backend-php/ .
+
+# Disponibiliza a porta da API
+EXPOSE 8000
+
+# Inicia o servidor embutido do PHP
+CMD ["php", "-S", "0.0.0.0:8000", "-t", "/var/www/html"]
