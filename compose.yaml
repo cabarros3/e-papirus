@@ -1,0 +1,10 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    container_name: epapirus-backend
+    ports:
+      - "8000:8000"
+    env_file:
+      - ./backend-php/.env
