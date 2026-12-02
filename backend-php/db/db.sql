@@ -61,9 +61,6 @@ CREATE TABLE IF NOT EXISTS exemplar (
     INDEX idx_exemplar_emprestimo (tipo_circulacao, disponibilidade)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- Opcional (recomendado)
-CREATE INDEX idx_exemplar_emprestimo ON exemplar (tipo_circulacao, disponibilidade);
-
 CREATE TABLE IF NOT EXISTS pessoa (
         id_pessoa INT PRIMARY KEY AUTO_INCREMENT,
         nome VARCHAR(100) NOT NULL,
