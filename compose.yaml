@@ -1,4 +1,10 @@
 services:
+  frontend:
+    build:
+      context: .
+      dockerfile: docker/frontend/Dockerfile
+    container_name: epapirus-frontend
+
   backend:
     build:
       context: .
