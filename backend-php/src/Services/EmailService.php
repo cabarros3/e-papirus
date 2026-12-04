@@ -21,6 +21,9 @@ class EmailService
         // Cria nova instância do PHPMailer
         $this->mail = new PHPMailer(true);
 
+        // Criar um timeout de 5 segundos para o envio de e-mails
+        $this->mail->Timeout = 5;
+
         // Define o tipo de transporte: SMTP
         $this->mail->isSMTP();
 
