@@ -1,3 +1,5 @@
+SET NAMES utf8mb4;
+
 USE e_papirus;
 
 -- ASSUNTOS (IDs de 1 a 13)

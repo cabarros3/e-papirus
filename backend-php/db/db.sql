@@ -1,3 +1,5 @@
+SET NAMES utf8mb4;
+
 CREATE DATABASE IF NOT EXISTS e_papirus;
 USE e_papirus;
 
@@ -47,9 +49,6 @@ CREATE TABLE IF NOT EXISTS exemplar (
     observacao_aquisicao TEXT DEFAULT NULL,
     FOREIGN KEY (id_livro) REFERENCES livro(id_livro)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
--- Opcional (recomendado)
-CREATE INDEX idx_exemplar_emprestimo ON exemplar (tipo_circulacao, disponibilidade);
 
 CREATE TABLE IF NOT EXISTS pessoa (
         id_pessoa INT PRIMARY KEY AUTO_INCREMENT,

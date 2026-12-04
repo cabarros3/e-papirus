@@ -57,7 +57,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
       // Se chegou aqui, a API retornou sucesso (200)
       // response.data contém o objeto Usuario vindo do PHP
-      const usuarioLogado = response.data;
+      const usuarioLogado = response.usuario;
 
       // Atualiza o Estado Global
       setUser(usuarioLogado);

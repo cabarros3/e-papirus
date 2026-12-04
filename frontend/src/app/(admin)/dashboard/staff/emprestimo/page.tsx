@@ -83,7 +83,7 @@ export default function EmprestimoPage() {
       await Promise.all(
         cesta.map((item) =>
           emprestimoService.create({
-            id_exemplar: item.id_exemplar,
+            id_exemplar: item.id_exemplar!,
             id_pessoa: parseInt(usuario.id),
             data_emprestimo: datas.emprestimo,
             data_prevista: datas.prevista,
