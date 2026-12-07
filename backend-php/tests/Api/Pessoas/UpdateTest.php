@@ -265,12 +265,6 @@ final class UpdateTest extends TestCase
 
     public function testNovoEmailDevePermitirLoginComOEmailNovo(): void
     {
-        $this->markTestIncomplete(
-            'update.php altera o e-mail so na tabela pessoa; o e-mail do login fica em usuario_sistema '
-            . '(ver endpoints.txt) e nao e atualizado, entao o login com o e-mail novo deixa de funcionar. '
-            . 'Corrigir em issue futura, atualizando as duas tabelas na mesma transacao.'
-        );
-
         $dados = $this->dadosPessoa();
         $id = $this->criarPessoa();
 
@@ -279,5 +273,17 @@ final class UpdateTest extends TestCase
         $resposta = $this->login('novo.email@epapirus.local', $dados['senha']);
 
         $this->assertSame(200, $resposta->getStatusCode(), (string) $resposta->getBody());
+    }
+
+    public function testEmailAntigoDeixaDeFuncionarNoLogin(): void
+    {
+        $dados = $this->dadosPessoa();
+        $id = $this->criarPessoa();
+
+        $this->atualizarPessoa($id, ['email' => 'novo.email@epapirus.local']);
+
+        $resposta = $this->login($dados['email'], $dados['senha']);
+
+        $this->assertSame(401, $resposta->getStatusCode(), (string) $resposta->getBody());
     }
 }
