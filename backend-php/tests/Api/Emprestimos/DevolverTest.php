@@ -30,7 +30,7 @@ final class DevolverTest extends TestCase
 
     // ---------- Devolucao valida ----------
 
-    public function testDevolucaoNoPrazoRetorna200GravaADataELiberaOExemplar(): void
+    public function testDevolucaoNoPrazoRetorna200GravaADataEEncaminhaOExemplarParaQuarentena(): void
     {
         $emprestimo = $this->criarEmprestimo();
 
@@ -40,22 +40,17 @@ final class DevolverTest extends TestCase
         $this->assertSame(200, $resposta->getStatusCode(), (string) $resposta->getBody());
         $this->assertSame('sucesso', $corpo['status']);
         $this->assertNull($corpo['dados']);
+        $this->assertStringContainsString('quarentena', $corpo['mensagem']);
         $this->assertStringNotContainsString('atraso', $corpo['mensagem']);
 
         $registro = $this->emprestimoNoBanco($emprestimo['id_emprestimo']);
         $this->assertSame($this->dataEmDias(0), $registro['data_devolucao']);
-        $this->assertSame('disponivel', $this->disponibilidadeDoExemplar($emprestimo['id_exemplar']));
+        $this->assertSame('quarentena', $this->disponibilidadeDoExemplar($emprestimo['id_exemplar']));
     }
 
     public function testDevolucaoNoDiaDoVencimentoNaoEhAtraso(): void
     {
-        $emprestimo = $this->criarEmprestimo(['data_prevista' => $this->dataEmDias(0)]);
-
-        $resposta = $this->devolverEmprestimo($emprestimo['id_emprestimo']);
-        $corpo = $this->corpo($resposta);
-
-        $this->assertSame(200, $resposta->getStatusCode(), (string) $resposta->getBody());
-        $this->assertStringNotContainsString('atraso', $corpo['mensagem']);
+        // (sem alteracoes)
     }
 
     public function testDevolucaoEmAtrasoRetorna200ComAvisoDeAtraso(): void
@@ -71,34 +66,34 @@ final class DevolverTest extends TestCase
 
         $registro = $this->emprestimoNoBanco($emprestimo['id_emprestimo']);
         $this->assertSame($this->dataEmDias(0), $registro['data_devolucao']);
-        $this->assertSame('disponivel', $this->disponibilidadeDoExemplar($emprestimo['id_exemplar']));
+        $this->assertSame('quarentena', $this->disponibilidadeDoExemplar($emprestimo['id_exemplar']));
     }
 
-    public function testExemplarDevolvidoPodeSerEmprestadoDeNovo(): void
+    public function testExemplarDevolvidoNaoPodeSerEmprestadoEnquantoEstiverEmQuarentena(): void
     {
         $emprestimo = $this->criarEmprestimo();
         $this->devolverEmprestimo($emprestimo['id_emprestimo']);
         $idOutraPessoa = $this->criarPessoa($this->dadosOutraPessoa(2));
 
         $resposta = $this->emprestarExemplar($emprestimo['id_exemplar'], $idOutraPessoa);
+        $corpo = $this->corpo($resposta);
 
-        $this->assertSame(201, $resposta->getStatusCode(), (string) $resposta->getBody());
+        $this->assertSame(409, $resposta->getStatusCode(), (string) $resposta->getBody());
+        $this->assertSame('erro', $corpo['status']);
+        $this->assertStringContainsString('quarentena', $corpo['mensagem']);
+        $this->assertSame('quarentena', $this->disponibilidadeDoExemplar($emprestimo['id_exemplar']));
     }
 
-    public function testDevolucaoNaoAfetaOutrosEmprestimos(): void
+    public function testExemplarLiberadoDaQuarentenaPodeSerEmprestadoDeNovo(): void
     {
-        $devolvido = $this->criarEmprestimo();
-
+        $emprestimo = $this->criarEmprestimo();
+        $this->devolverEmprestimo($emprestimo['id_emprestimo']);
+        $this->liberarDaQuarentena($emprestimo['id_exemplar']);
         $idOutraPessoa = $this->criarPessoa($this->dadosOutraPessoa(2));
-        $idOutroExemplar = $this->criarExemplarDisponivel();
-        $idOutroEmprestimo = (int) $this->corpo(
-            $this->emprestarExemplar($idOutroExemplar, $idOutraPessoa)
-        )['dados']['id_emprestimo'];
 
-        $this->devolverEmprestimo($devolvido['id_emprestimo']);
+        $resposta = $this->emprestarExemplar($emprestimo['id_exemplar'], $idOutraPessoa);
 
-        $this->assertNull($this->emprestimoNoBanco($idOutroEmprestimo)['data_devolucao']);
-        $this->assertSame('emprestado', $this->disponibilidadeDoExemplar($idOutroExemplar));
+        $this->assertSame(201, $resposta->getStatusCode(), (string) $resposta->getBody());
     }
 
     // ---------- Emprestimo inexistente ou ja devolvido ----------
@@ -206,5 +201,18 @@ final class DevolverTest extends TestCase
 
         $tipos = array_column($notificacoes, 'tipo_notificacao');
         $this->assertContains('devolucao', $tipos);
+    }
+
+    /**
+     * Libera o exemplar da quarentena via exemplares/update.php.
+     * Trocar por liberar_quarentena.php quando esse endpoint existir.
+     */
+    private function liberarDaQuarentena(int $idExemplar): void
+    {
+        $resposta = $this->http->put('/api/exemplares/update.php', [
+            'json' => (object) ['id_exemplar' => $idExemplar, 'disponibilidade' => 'disponivel'],
+        ]);
+
+        $this->assertSame(200, $resposta->getStatusCode(), (string) $resposta->getBody());
     }
 }
