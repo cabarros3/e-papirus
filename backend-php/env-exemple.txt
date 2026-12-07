@@ -1,12 +1,12 @@
-DB_HOST=localhost:3306
+DB_HOST=mysql:3306
 DB_NAME=e_papirus
-DB_USER=seu_user
-DB_PASS=sua_senha
+DB_USER=root
+DB_PASS=sua_senha_aqui
 
 MAIL_HOST=smtp.gmail.com
 MAIL_PORT=587
-MAIL_USER=email_user_do_epapirus
-MAIL_PASS=senha_de_app
+MAIL_USER=enail_oficial_do_epapirus
+MAIL_PASS=sua_senha_de_app_16_digitos
 
-JWT_SECRET=secret_jwt_aqui
+JWT_SECRET=sua_chave_secreta_jwt_aqui
 JWT_EXPIRATION=86400

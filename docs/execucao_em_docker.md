@@ -13,21 +13,21 @@ Este guia apresenta o passo a passo completo para configurar, executar e gerenci
 Antes de iniciar, verifique se o ambiente possui:
 
 1. **Docker** e **Docker Compose** instalados:
-   ```bash
+  
    docker --version
    docker compose version
-   ```
+  
    * **No Linux (Ubuntu/Mint/Debian):** garanta que o serviço do Docker esteja ativo no sistema:
-     ```bash
+    
      sudo systemctl enable --now docker
-     ```
+     
    * **No Windows (com WSL):** abra o **Docker Desktop** no Windows e aguarde o daemon ficar ativo antes de rodar comandos no terminal WSL.
 
 2. **Portas livres na máquina:** `3000`, `8000` e `3307`.
    * Para conferir no Linux/WSL se alguma porta já está em uso:
-     ```bash
+     
      ss -ltnp | grep -E ':3000|:8000|:3307'
-     ```
+     
      *(Se não retornar nada, as portas estão livres. Nota: o MySQL do Docker usa a porta externa `3307` justamente para não conflitar com um MySQL local que já esteja rodando na porta `3306` da máquina).*
 
 ---
@@ -36,17 +36,14 @@ Antes de iniciar, verifique se o ambiente possui:
 
 Caso ainda não tenha o projeto na máquina, clone o repositório e entre na pasta raiz:
 
-```bash
 git clone https://github.com/cabarros3/e-papirus.git
 cd e-papirus
-```
+
 
 Se o repositório já estiver clonado, garanta que você está na branch atualizada:
 
-```bash
 git checkout main
 git pull origin main
-```
 
 ---
 
@@ -58,13 +55,11 @@ Por segurança, os arquivos `.env` não são versionados no Git. Você precisa c
 
 Copie o arquivo de exemplo:
 
-```bash
 cp backend-php/env-exemple.txt backend-php/.env
-```
+
 
 Abra `backend-php/.env` e configure conforme o ambiente Docker:
 
-```env
 DB_HOST=mysql:3306
 DB_NAME=e_papirus
 DB_USER=root
@@ -72,12 +67,12 @@ DB_PASS=sua_senha_aqui
 
 MAIL_HOST=smtp.gmail.com
 MAIL_PORT=587
-MAIL_USER=epapirus.biblioteca@gmail.com
+MAIL_USER=email_oficial_do_epapirus
 MAIL_PASS=sua_senha_de_app_16_digitos
 
 JWT_SECRET=sua_chave_secreta_jwt_aqui
 JWT_EXPIRATION=86400
-```
+
 
 > **Pontos críticos para o funcionamento do banco:**
 > * **`DB_HOST=mysql:3306`:** Dentro da rede interna do Docker Compose, `mysql` é o nome do serviço do banco. Deixar `localhost:3306` fará o backend falhar com `SQLSTATE[HY000] [2002] Connection refused`.
@@ -88,19 +83,18 @@ JWT_EXPIRATION=86400
 O `compose.yaml` lê um arquivo `.env` na raiz do repositório para injetar `MYSQL_DATABASE`, `MYSQL_USER`, `MYSQL_PASSWORD` e `MYSQL_ROOT_PASSWORD` no container do MySQL.
 
 * **No Linux / WSL / macOS (link simbólico):**
-  ```bash
+  
   ln -sf backend-php/.env .env
-  ```
+ 
 * **No Windows PowerShell (cópia):**
-  ```powershell
+
   Copy-Item backend-php/.env .env
-  ```
+
 
 Confirme se o atalho na raiz e as variáveis do banco estão corretos:
 
-```bash
+
 ls -la .env && grep -E '^DB_' backend-php/.env
-```
 
 ---
 
@@ -108,9 +102,9 @@ ls -la .env && grep -E '^DB_' backend-php/.env
 
 Na raiz do projeto (`e-papirus/`), execute:
 
-```bash
+
 docker compose up -d --build
-```
+
 
 **O que acontece nos bastidores durante esse comando:**
 1. **MySQL (`epapirus-mysql`):** Baixa a imagem `mysql:8.0`, cria o volume persistente `e-papirus_mysql_data` e executa automaticamente os scripts montados em `/docker-entrypoint-initdb.d/`:
@@ -125,9 +119,9 @@ docker compose up -d --build
 
 ### Passo 5.1: Conferir o status dos containers
 
-```bash
+
 docker compose ps
-```
+
 
 Os três containers devem aparecer ativos:
 * **`epapirus-mysql`** → `Up (healthy)` na porta `0.0.0.0:3307->3306/tcp`
@@ -138,18 +132,18 @@ Os três containers devem aparecer ativos:
 
 Você pode conferir diretamente no container se o `db.sql` e o `seed.sql` carregaram corretamente:
 
-```bash
+
 docker exec epapirus-mysql mysql -u root -p"$(grep '^DB_PASS=' backend-php/.env | cut -d '=' -f2)" -e "USE e_papirus; SHOW TABLES; SELECT COUNT(*) AS total_livros FROM livro;"
-```
+
 
 ### Passo 5.3: Acessar a aplicação e o banco
 
 * **Aplicação Web (Frontend):** `http://localhost:3000`
 * **API REST (Backend):** `http://localhost:8000/api`
 * **Terminal interativo do MySQL no container:**
-  ```bash
+  
   docker exec -it epapirus-mysql mysql -u root -p e_papirus
-  ```
+  
 * **Acesso externo ao MySQL via SGBD (DBeaver, MySQL Workbench, Beekeeper):**
   * **Host:** `127.0.0.1` (ou `localhost`)
   * **Porta:** `3307`
