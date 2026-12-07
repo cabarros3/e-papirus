@@ -102,7 +102,7 @@ export default function RenovacaoPage() {
 
       // Redireciona para o dashboard após 1 segundo
       setTimeout(() => {
-        router.push('/dashboard/staff/');
+        router.push('/dashboard/staff');
       }, 1000);
     } catch (error: any) {
       toast.error(error.message || 'Erro ao renovar empréstimo');
@@ -123,7 +123,7 @@ export default function RenovacaoPage() {
       {/* CABEÇALHO PADRONIZADO */}
       <div className="flex items-center gap-4">
         <Link
-          href="/dashboard/staff/"
+          href="/dashboard/staff"
           className="p-2 hover:bg-gray-100 rounded-full transition-all"
         >
           <ArrowLeft size={20} className="text-gray-500" />
