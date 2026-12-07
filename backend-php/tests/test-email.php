@@ -1,33 +1,28 @@
 <?php
-// Carrega Composer (pra PHPMailer)
+// Carrega Composer (autoload PSR-4 para App\Services\EmailService e PHPMailer)
 require_once __DIR__ . '/../vendor/autoload.php';
 
-// Carrega config (pra constantes MAIL_*)
+// Carrega config (constantes MAIL_*)
 require_once __DIR__ . '/../config.php';
 
-// Carrega EmailService DIRETO
-require_once __DIR__ . '/../services/EmailService.php';
-
-// Instancia com o namespace
+// Instancia via autoloader PSR-4
 $email = new App\Services\EmailService();
 
+// Permite passar o destinatário via CLI (php tests/test-email.php seu@email.com) ou usa MAIL_USER
+$destinatario = $argv[1] ?? \MAIL_USER;
+
 try {
-    // Tenta enviar um e-mail de teste
     $resultado = $email->enviar(
-        'teste@exemplo.com',              // destinatário
-        'Teste E-Papirus',                // assunto
-        'Teste de envio do E-Papirus!'    // corpo
+        $destinatario,
+        'Teste E-Papirus (Docker)',
+        '<p>Teste de envio de e-mail do E-Papirus executado com sucesso!</p>'
     );
-    
-    // Exibe o resultado
+
     if ($resultado) {
-        echo "E-mail enviado com sucesso!\n";
-        echo "Verifique no painel do Ethereal: https://ethereal.email/messages\n";
+        echo "E-mail enviado com sucesso para {$destinatario} via " . \MAIL_HOST . "!\n";
     } else {
         echo "Falha ao enviar e-mail.\n";
     }
-    
 } catch (Exception $e) {
     echo "Erro: " . $e->getMessage() . "\n";
 }
-?>

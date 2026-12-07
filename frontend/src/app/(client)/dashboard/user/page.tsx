@@ -6,7 +6,7 @@ import { ReservationCardFeatured } from '@/components/charts/minhas-reservas-met
 import NotificationSliderUser from '@/components/sliders/avisos-user';
 import { ErrorState } from '@/components/states/error';
 import { LoadingState } from '@/components/states/loading';
-import { Link } from 'next/link';
+import Link from 'next/link';
 import {
   AlunoDashboardData,
   AlunoDashboardService,
@@ -41,7 +41,7 @@ export default function AlunoDashboard() {
         if (reservasData.status === 'sucesso') {
           // Filtramos apenas as reservas que o usuário precisa agir (ativas)
           setReservas(
-            reservasData.dados.filter((r: any) => r.status === 'ativa')
+            (reservasData.dados || []).filter((r: any) => r.status === 'ativa')
           );
         }
       } catch (e) {

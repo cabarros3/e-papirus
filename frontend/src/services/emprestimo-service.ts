@@ -1,5 +1,5 @@
 // src/services/emprestimo-service.ts
-import { Emprestimo } from '@/types/emprestimos';
+import { CadastroEmprestimoDTO, Emprestimo } from '@/types/emprestimos';
 import { API_URL, defaultHeaders } from './api';
 
 // export interface Emprestimo {
@@ -45,7 +45,7 @@ class EmprestimoService {
   /**
    * POST: Realiza um novo empréstimo
    */
-  async create(dados: Omit<Emprestimo, 'id_emprestimo'>): Promise<any> {
+  async create(dados: CadastroEmprestimoDTO): Promise<any> {
     try {
       const response = await fetch(`${API_URL}/emprestimos/emprestar.php`, {
         method: 'POST',
