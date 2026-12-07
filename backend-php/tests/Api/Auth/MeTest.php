@@ -29,6 +29,7 @@ final class MeTest extends TestCase
             $this->assertEquals($esperado[$campo], $corpo['dados'][$campo], "Campo {$campo} diferente do cadastrado.");
         }
         $this->assertEquals($id, $corpo['dados']['id_usuario']);
+        $this->assertArrayHasKey('cargo', $corpo['dados'], 'me.php deve devolver o cargo (usado no perfil do bibliotecário).');
         $this->assertArrayNotHasKey('senha', $corpo['dados']);
     }
 

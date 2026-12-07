@@ -19,7 +19,8 @@ try {
                 p.matricula, 
                 p.cpf, 
                 p.telefone, 
-                p.tipo 
+                p.tipo,
+                p.cargo 
             FROM usuario_sistema u
             JOIN pessoa p ON u.id_pessoa = p.id_pessoa
             WHERE u.id_usuario = ?";
