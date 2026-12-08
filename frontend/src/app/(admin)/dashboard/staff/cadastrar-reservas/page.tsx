@@ -193,7 +193,7 @@ export default function ReservaPage() {
       {/* CABEÇALHO PADRONIZADO */}
       <div className="flex items-center gap-4">
         <Link
-          href="/dashboard/staff/"
+          href="/dashboard/staff"
           className="p-2 hover:bg-gray-100 rounded-full transition-all"
         >
           <ArrowLeft size={20} className="text-gray-500" />

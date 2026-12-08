@@ -83,7 +83,7 @@ export default function EmprestimoPage() {
       await Promise.all(
         cesta.map((item) =>
           emprestimoService.create({
-            id_exemplar: item.id_exemplar,
+            id_exemplar: item.id_exemplar!,
             id_pessoa: parseInt(usuario.id),
             data_emprestimo: datas.emprestimo,
             data_prevista: datas.prevista,
@@ -118,12 +118,12 @@ export default function EmprestimoPage() {
       <ResumoEmprestimoModal
         isOpen={isModalOpen}
         dados={dadosResumo}
-        onConfirm={() => router.push('/dashboard/staff/')}
+        onConfirm={() => router.push('/dashboard/staff')}
       />
 
       <div className="flex items-center gap-4">
         <Link
-          href="/dashboard/staff/"
+          href="/dashboard/staff"
           className="p-2 hover:bg-gray-100 rounded-full transition-all"
         >
           <ArrowLeft size={20} className="text-gray-500" />

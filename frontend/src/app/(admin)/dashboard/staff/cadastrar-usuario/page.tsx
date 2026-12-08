@@ -100,7 +100,7 @@ export default function CadastrarPessoa() {
     <div className="w-full px-8 space-y-8 animate-in fade-in duration-500 pb-10">
       <div className="flex items-center gap-4">
         <Link
-          href="/dashboard/staff/"
+          href="/dashboard/staff"
           className="p-2 hover:bg-gray-100 rounded-full transition-all"
         >
           <ArrowLeft size={20} className="text-gray-500" />

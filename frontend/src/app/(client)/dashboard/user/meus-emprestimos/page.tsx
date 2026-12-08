@@ -117,7 +117,7 @@ export default function MeusEmprestimos() {
       {/* Cabeçalho */}
       <div className="flex items-center gap-4 mb-4">
         <Link
-          href="/dashboard"
+          href="/dashboard/user"
           className="p-2 hover:bg-gray-100 rounded-full transition-all"
         >
           <ArrowLeft size={20} className="text-gray-500" />
@@ -287,7 +287,7 @@ export default function MeusEmprestimos() {
                           </p>
                         </div>
                         <Link
-                          href="/acervo"
+                          href="/dashboard/user/consultar-acervo"
                           className="mt-4 bg-gray-900 text-white px-6 py-3 rounded-xl text-xs font-black hover:bg-black transition-all uppercase tracking-widest"
                         >
                           Explorar Acervo
