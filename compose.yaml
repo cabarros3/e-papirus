@@ -1,5 +1,6 @@
 services:
   frontend:
+    image: epapirus-frontend:latest
     build:
       context: .
       dockerfile: docker/frontend/Dockerfile
@@ -14,6 +15,7 @@ services:
       - backend
 
   backend:
+    image: epapirus-backend:latest
     build:
       context: .
       dockerfile: docker/php/Dockerfile

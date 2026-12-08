@@ -192,3 +192,8 @@ docker exec epapirus-mysql mysql -u root -p"$(grep '^DB_PASS=' backend-php/.env 
 
 ### 5. Rodando fora do Docker (modo local tradicional)
 * Caso precise rodar manualmente sem containers (`php -S localhost:8000` e `npm run dev`), pare antes o ambiente Docker (`docker compose down`) e altere `DB_HOST` em `backend-php/.env` para `localhost:3306`.
+---
+
+## 8. Próximo passo: Orquestração com Docker Swarm
+
+Para rodar com réplicas, reinício automático de containers que caem (*self-healing*) e rolling update, veja [`execucao_em_swarm.md`](execucao_em_swarm.md).

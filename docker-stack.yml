@@ -1,0 +1,97 @@
+# Stack do e-Papirus para orquestração com Docker Swarm.
+#
+# Diferenças em relação ao compose.yaml:
+#   - sem `build:` e sem `container_name:` (o Swarm não os usa; as réplicas recebem nomes gerados)
+#   - sem `depends_on:` (o Swarm ignora; o backend abre a conexão com o banco a cada requisição
+#     e o healthcheck só fica verde quando o MySQL responde)
+#   - bloco `deploy:` com réplicas, política de reinício (self-healing) e rolling update
+#
+# Uso: ./scripts/swarm-deploy.sh   (veja docs/execucao_em_swarm.md)
+
+services:
+  frontend:
+    image: epapirus-frontend:latest
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:8000/api
+    networks:
+      - epapirus
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:3000/ || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    deploy:
+      replicas: 2
+      restart_policy:
+        condition: any
+        delay: 5s
+      update_config:
+        parallelism: 1
+        delay: 10s
+        order: start-first
+        failure_action: rollback
+
+  backend:
+    image: epapirus-backend:latest
+    ports:
+      - "8000:8000"
+    env_file:
+      - ./backend-php/.env
+    networks:
+      - epapirus
+    healthcheck:
+      # Endpoint público que consulta o banco: só passa quando PHP e MySQL estão de pé.
+      # file_get_contents retorna false para respostas 4xx/5xx.
+      test: ["CMD", "php", "-r", "exit(@file_get_contents('http://127.0.0.1:8000/api/livros/index.php') === false ? 1 : 0);"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 40s
+    deploy:
+      replicas: 3
+      restart_policy:
+        condition: any
+        delay: 5s
+      update_config:
+        parallelism: 1
+        delay: 10s
+        order: start-first
+        failure_action: rollback
+
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: ${DB_NAME}
+      MYSQL_ROOT_PASSWORD: ${DB_PASS}
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./backend-php/db/db.sql:/docker-entrypoint-initdb.d/01-db.sql:ro
+      - ./backend-php/db/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+    networks:
+      - epapirus
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p$$MYSQL_ROOT_PASSWORD"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    deploy:
+      # Banco com estado (volume local): 1 réplica só, mas o Swarm o reinicia se cair.
+      replicas: 1
+      restart_policy:
+        condition: any
+        delay: 5s
+      update_config:
+        # Duas instâncias não podem usar o mesmo volume ao mesmo tempo.
+        order: stop-first
+
+networks:
+  epapirus:
+    driver: overlay
+
+volumes:
+  mysql_data:
