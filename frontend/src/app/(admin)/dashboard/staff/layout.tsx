@@ -418,7 +418,9 @@ export default function DashboardLayout({
           </div>
         </header>
 
-        <div className="p-10 grow overflow-y-auto transition-colors">{children}</div>
+        <div className="p-10 grow overflow-y-auto dark:bg-[#202b38] transition-colors">
+          {children}
+        </div>
       </main>
 
       <Toaster position="top-right" richColors closeButton theme="system" />

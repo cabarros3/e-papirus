@@ -37,21 +37,21 @@ export const ReservationCardFeatured = ({
 
   const colorClasses = {
     emerald: {
-      bg: 'bg-emerald-50',
-      text: 'text-emerald-600',
-      border: 'border-emerald-100',
+      bg: 'bg-emerald-50 dark:bg-emerald-500/10',
+      text: 'text-emerald-600 dark:text-emerald-300',
+      border: 'border-emerald-100 dark:border-emerald-500/20',
       dot: 'bg-emerald-500',
     },
     orange: {
-      bg: 'bg-orange-50',
-      text: 'text-orange-600',
-      border: 'border-orange-100',
+      bg: 'bg-orange-50 dark:bg-orange-500/10',
+      text: 'text-orange-600 dark:text-orange-300',
+      border: 'border-orange-100 dark:border-orange-500/20',
       dot: 'bg-orange-500',
     },
     red: {
-      bg: 'bg-red-50',
-      text: 'text-red-600',
-      border: 'border-red-100',
+      bg: 'bg-red-50 dark:bg-red-500/10',
+      text: 'text-red-600 dark:text-red-300',
+      border: 'border-red-100 dark:border-red-500/20',
       dot: 'bg-red-500',
     },
   }[corBase as 'emerald' | 'orange' | 'red'];
@@ -59,10 +59,10 @@ export const ReservationCardFeatured = ({
   return (
     <div
       style={{ animationDelay: `${700 + index * 100}ms` }}
-      className="group flex w-full bg-white border border-gray-100 rounded-3xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-500 animate-in fade-in slide-in-from-bottom-6 fill-mode-both"
+      className="group flex w-full bg-white dark:bg-slate-900 border border-gray-100 dark:border-slate-700 rounded-3xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-500 animate-in fade-in slide-in-from-bottom-6 fill-mode-both"
     >
       {/* Thumbnail/Icon Placeholder */}
-      <div className="w-24 md:w-32 bg-slate-50 shrink-0 flex items-center justify-center relative border-r border-gray-50 overflow-hidden">
+      <div className="w-24 md:w-32 bg-slate-50 dark:bg-slate-800 shrink-0 flex items-center justify-center relative border-r border-gray-50 dark:border-slate-700 overflow-hidden">
         <div className={`absolute inset-0 opacity-10 ${colorClasses.bg}`} />
         <Book
           size={32}
@@ -75,21 +75,21 @@ export const ReservationCardFeatured = ({
           <span
             className={`w-1.5 h-1.5 rounded-full animate-pulse ${colorClasses.dot}`}
           />
-          <span className="text-[9px] font-black uppercase tracking-widest text-gray-400">
+          <span className="text-[9px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-400">
             Reserva Ativa
           </span>
         </div>
 
-        <h3 className="text-lg font-bold text-gray-900 leading-tight truncate group-hover:text-denin transition-colors">
+        <h3 className="text-lg font-bold text-gray-900 dark:text-slate-100 leading-tight truncate group-hover:text-denin dark:group-hover:text-[#02cbfe] transition-colors">
           {reserva.titulo || 'Título do Livro'}
         </h3>
 
         <div className="mt-3 space-y-2">
-          <div className="flex items-center gap-1.5 text-xs font-medium text-gray-500">
+          <div className="flex items-center gap-1.5 text-xs font-medium text-gray-500 dark:text-slate-300">
             <Clock size={14} className={colorClasses.text} />
             <span>
               Limite:{' '}
-              <span className="text-gray-900 font-bold">
+              <span className="text-gray-900 dark:text-slate-100 font-bold">
                 {format(new Date(reserva.data_expiracao), "dd 'de' MMM", {
                   locale: ptBR,
                 })}
