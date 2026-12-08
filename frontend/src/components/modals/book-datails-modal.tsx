@@ -70,19 +70,19 @@ export default function BookDetailsModal({
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-300">
       <div
-        className="bg-white w-full max-w-4xl max-h-[90vh] rounded-2xl shadow-2xl overflow-hidden flex flex-col md:flex-row relative animate-in zoom-in-95 duration-300"
+        className="bg-white dark:bg-slate-900 w-full max-w-4xl max-h-[90vh] rounded-2xl shadow-2xl overflow-hidden flex flex-col md:flex-row relative animate-in zoom-in-95 duration-300"
         onClick={(e) => e.stopPropagation()}
       >
         <button
           onClick={onClose}
-          className="absolute right-4 top-4 p-2 bg-white/80 rounded-full hover:bg-gray-100 transition-colors z-10 shadow-sm"
+          className="absolute right-4 top-4 p-2 bg-white/80 dark:bg-slate-800/80 rounded-full hover:bg-gray-100 dark:hover:bg-slate-700 transition-colors z-10 shadow-sm"
         >
-          <X size={20} className="text-gray-500" />
+          <X size={20} className="text-gray-500 dark:text-slate-300" />
         </button>
 
         {/* Lado Esquerdo: Capa */}
-        <div className="w-full md:w-2/5 bg-gray-50 flex items-center justify-center p-8 border-r border-gray-100 shrink-0">
-          <div className="relative w-full aspect-[3/4] shadow-2xl rounded-lg overflow-hidden bg-gray-200">
+        <div className="w-full md:w-2/5 bg-gray-50 dark:bg-slate-800 flex items-center justify-center p-8 border-r border-gray-100 dark:border-slate-700 shrink-0">
+          <div className="relative w-full aspect-[3/4] shadow-2xl rounded-lg overflow-hidden bg-gray-200 dark:bg-slate-700">
             {livro.capa ? (
               <img
                 src={livro.capa}
@@ -90,7 +90,7 @@ export default function BookDetailsModal({
                 className="w-full h-full object-cover"
               />
             ) : (
-              <div className="w-full h-full flex items-center justify-center text-gray-400 font-bold uppercase text-xs">
+              <div className="w-full h-full flex items-center justify-center text-gray-400 dark:text-slate-400 font-bold uppercase text-xs">
                 Sem Capa
               </div>
             )}
@@ -102,31 +102,31 @@ export default function BookDetailsModal({
           <span className="text-xs font-bold text-denin uppercase tracking-widest bg-denin/10 px-3 py-1 rounded-full">
             {livro.nome_assunto}
           </span>
-          <h2 className="text-2xl font-bold text-gray-900 mt-4 mb-2">
+          <h2 className="text-2xl font-bold text-gray-900 dark:text-slate-100 mt-4 mb-2">
             {livro.titulo}
           </h2>
-          <p className="text-gray-500 italic mb-6 flex items-center gap-2">
+          <p className="text-gray-500 dark:text-slate-400 italic mb-6 flex items-center gap-2">
             <User size={16} /> {livro.nomes_autores}
           </p>
 
           <div className="grid grid-cols-2 gap-6 mb-8 text-sm">
             <div className="space-y-3">
-              <div className="flex items-center gap-2 text-gray-600">
+              <div className="flex items-center gap-2 text-gray-600 dark:text-slate-300">
                 <Building size={16} className="text-denin" />{' '}
                 <strong>Editora:</strong> {livro.editora}
               </div>
-              <div className="flex items-center gap-2 text-gray-600">
+              <div className="flex items-center gap-2 text-gray-600 dark:text-slate-300">
                 <Calendar size={16} className="text-denin" />{' '}
                 <strong>Ano:</strong> {livro.ano_publicacao}
               </div>
             </div>
           </div>
 
-          <div className="bg-gray-50 p-6 rounded-xl border border-gray-100 mb-8">
-            <h4 className="font-bold text-gray-800 mb-2 flex items-center gap-2 uppercase text-xs tracking-wider">
+          <div className="bg-gray-50 dark:bg-slate-800 p-6 rounded-xl border border-gray-100 dark:border-slate-700 mb-8">
+            <h4 className="font-bold text-gray-800 dark:text-slate-100 mb-2 flex items-center gap-2 uppercase text-xs tracking-wider">
               <AlignLeft size={14} /> Resumo
             </h4>
-            <p className="text-gray-600 text-sm leading-relaxed">
+            <p className="text-gray-600 dark:text-slate-300 text-sm leading-relaxed">
               {livro.nota_resumo ||
                 'Este exemplar não possui resumo cadastrado.'}
             </p>
@@ -134,12 +134,12 @@ export default function BookDetailsModal({
 
           {/* LISTA DE EXEMPLARES DINÂMICA */}
           <div>
-            <h4 className="font-bold text-gray-800 mb-4 flex items-center gap-2 uppercase text-xs tracking-wider">
+            <h4 className="font-bold text-gray-800 dark:text-slate-100 mb-4 flex items-center gap-2 uppercase text-xs tracking-wider">
               <Hash size={14} className="text-denin" /> Disponibilidade
             </h4>
 
             {loadingExemplares ? (
-              <div className="flex items-center gap-2 text-xs text-gray-400 py-2">
+              <div className="flex items-center gap-2 text-xs text-gray-400 dark:text-slate-400 py-2">
                 <Loader2 size={14} className="animate-spin" /> Verificando
                 cópias...
               </div>
@@ -149,10 +149,10 @@ export default function BookDetailsModal({
                 {dadosExemplares.exemplares.map((ex: ExemplarAgrupado) => (
                   <div
                     key={ex.id_exemplar}
-                    className="flex items-center justify-between p-4 bg-white border border-gray-100 rounded-xl shadow-sm"
+                    className="flex items-center justify-between p-4 bg-white dark:bg-slate-800 border border-gray-100 dark:border-slate-700 rounded-xl shadow-sm"
                   >
                     <div>
-                      <p className="text-sm font-bold text-gray-700">
+                      <p className="text-sm font-bold text-gray-700 dark:text-slate-200">
                         Cópia #{ex.numero_exemplar}
                       </p>
                       <div
@@ -187,7 +187,7 @@ export default function BookDetailsModal({
                 ))}
               </div>
             ) : (
-              <p className="text-xs text-gray-400 italic">
+              <p className="text-xs text-gray-400 dark:text-slate-400 italic">
                 Sem exemplares cadastrados.
               </p>
             )}

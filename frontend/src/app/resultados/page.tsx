@@ -86,18 +86,18 @@ function SearchContent() {
   return (
     <div className="max-w-[1600px] mx-auto w-full px-4 md:px-8 lg:px-12">
       {/* BARRA DE BUSCA STICKY */}
-      <div className="py-6 flex flex-col md:flex-row items-center justify-between gap-6 border-b border-gray-100 bg-white/80 backdrop-blur-sm sticky top-0 z-20">
+      <div className="py-6 flex flex-col md:flex-row items-center justify-between gap-6 border-b border-gray-100 dark:border-slate-700 bg-white/80 dark:bg-[#202b38]/95 backdrop-blur-sm sticky top-0 z-20">
         <div className="w-full max-w-xl">
           <SearchBar />
         </div>
 
         <div className="hidden md:block shrink-0 text-right">
-          <p className="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] mb-1">
+          <p className="text-[10px] font-black text-gray-400 dark:text-slate-400 uppercase tracking-[0.2em] mb-1">
             Resultados
           </p>
           <div className="flex items-center gap-2 justify-end">
             <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-            <p className="text-sm font-black text-denin">
+            <p className="text-sm font-black text-denin dark:text-[#02cbfe]">
               {livrosFiltrados.length} encontrados
             </p>
           </div>
@@ -109,8 +109,8 @@ function SearchContent() {
         <aside className="hidden lg:flex w-72 flex-col flex-shrink-0 sticky top-32 pb-10 h-fit">
           <div className="space-y-8 pb-10">
             <div className="flex items-center justify-between">
-              <h3 className="font-bold text-gray-900 flex items-center gap-2">
-                <Filter size={18} className="text-denin" /> Filtros
+              <h3 className="font-bold text-gray-900 dark:text-slate-100 flex items-center gap-2">
+                <Filter size={18} className="text-denin dark:text-[#02cbfe]" /> Filtros
               </h3>
               {(filtroAssunto || filtroAutor || filtroAno) && (
                 <button
@@ -119,7 +119,7 @@ function SearchContent() {
                     setFiltroAutor('');
                     setFiltroAno('');
                   }}
-                  className="text-[10px] font-black text-red-500 uppercase"
+                  className="text-[10px] font-black text-red-500 dark:text-red-400 uppercase"
                 >
                   Limpar
                 </button>
@@ -128,7 +128,7 @@ function SearchContent() {
 
             {opcoesFiltros.assuntos.length > 0 && (
               <div>
-                <h4 className="text-[10px] font-black uppercase text-gray-400 mb-4 tracking-widest flex items-center gap-2">
+                <h4 className="text-[10px] font-black uppercase text-gray-400 dark:text-slate-400 mb-4 tracking-widest flex items-center gap-2">
                   <Tag size={12} /> Assuntos
                 </h4>
                 <FilterList
@@ -143,7 +143,7 @@ function SearchContent() {
 
             {opcoesFiltros.autores.length > 0 && (
               <div>
-                <h4 className="text-[10px] font-black uppercase text-gray-400 mb-4 tracking-widest flex items-center gap-2">
+                <h4 className="text-[10px] font-black uppercase text-gray-400 dark:text-slate-400 mb-4 tracking-widest flex items-center gap-2">
                   <User size={12} /> Autores
                 </h4>
                 <FilterList
@@ -158,7 +158,7 @@ function SearchContent() {
 
             {opcoesFiltros.anos.length > 0 && (
               <div>
-                <h4 className="text-[10px] font-black uppercase text-gray-400 mb-4 tracking-widest flex items-center gap-2">
+                <h4 className="text-[10px] font-black uppercase text-gray-400 dark:text-slate-400 mb-4 tracking-widest flex items-center gap-2">
                   <Calendar size={12} /> Ano
                 </h4>
                 <div className="grid grid-cols-2 gap-2">
@@ -166,7 +166,7 @@ function SearchContent() {
                     <button
                       key={ano}
                       onClick={() => setFiltroAno(filtroAno === ano ? '' : ano)}
-                      className={`text-xs py-2 rounded-xl border transition-all ${filtroAno === ano ? 'bg-denin border-denin text-white font-bold' : 'border-gray-100 text-gray-500 hover:border-denin bg-white'}`}
+                      className={`text-xs py-2 rounded-xl border transition-all ${filtroAno === ano ? 'bg-denin dark:bg-[#02cbfe] border-denin dark:border-[#02cbfe] text-white dark:text-slate-900 font-bold' : 'border-gray-100 dark:border-slate-600 text-gray-500 dark:text-slate-300 hover:border-denin dark:hover:border-[#02cbfe] bg-white dark:bg-transparent'}`}
                     >
                       {ano}
                     </button>
@@ -180,11 +180,11 @@ function SearchContent() {
         {/* LISTA DE RESULTADOS */}
         <div className="grow pb-20">
           <div className="mb-8 mt-2">
-            <h2 className="text-2xl font-black text-gray-900">
+            <h2 className="text-2xl font-black text-gray-900 dark:text-slate-100">
               {termoBusca ? (
                 <>
                   Resultados para:{' '}
-                  <span className="text-denin italic">
+                  <span className="text-denin dark:text-[#02cbfe] italic">
                     &quot;{termoBusca}&quot;
                   </span>
                 </>
@@ -192,20 +192,20 @@ function SearchContent() {
                 'Acervo Completo'
               )}
             </h2>
-            <div className="h-1 w-20 bg-denin mt-4 rounded-full" />
+            <div className="h-1 w-20 bg-denin dark:bg-[#02cbfe] mt-4 rounded-full" />
           </div>
 
           {loading ? (
-            <div className="py-20 flex flex-col items-center justify-center text-gray-400 gap-4">
+            <div className="py-20 flex flex-col items-center justify-center text-gray-400 dark:text-slate-400 gap-4">
               <div className="w-10 h-10 border-4 border-denin border-t-transparent rounded-full animate-spin" />
               <p className="font-bold animate-pulse">Sincronizando acervo...</p>
             </div>
           ) : (
             <div className="flex flex-col gap-6">
               {livrosFiltrados.length === 0 ? (
-                <div className="py-20 text-center bg-gray-50 rounded-[40px] border-2 border-dashed border-gray-200">
-                  <BookOpen size={48} className="mx-auto text-gray-300 mb-4" />
-                  <p className="text-gray-500 font-bold">
+                <div className="py-20 text-center bg-gray-50 dark:bg-slate-800/50 rounded-[40px] border-2 border-dashed border-gray-200 dark:border-slate-700">
+                  <BookOpen size={48} className="mx-auto text-gray-300 dark:text-slate-500 mb-4" />
+                  <p className="text-gray-500 dark:text-slate-300 font-bold">
                     Nenhum livro encontrado.
                   </p>
                 </div>
@@ -213,32 +213,32 @@ function SearchContent() {
                 livrosFiltrados.map((livro) => (
                   <div
                     key={livro.id_livro}
-                    className="group bg-white border border-gray-100 p-6 rounded-[28px] flex flex-col sm:flex-row gap-6 hover:shadow-2xl hover:shadow-denin/10 hover:border-denin/20 transition-all cursor-pointer relative"
+                    className="group bg-white dark:bg-transparent border border-gray-100 dark:border-slate-700 p-6 rounded-[28px] flex flex-col sm:flex-row gap-6 hover:shadow-2xl hover:shadow-denin/10 hover:border-denin/20 dark:hover:border-[#02cbfe]/40 transition-all cursor-pointer relative"
                     onClick={() => openDetails(livro)}
                   >
-                    <div className="w-24 h-32 bg-gray-50 rounded-2xl overflow-hidden flex-shrink-0 border border-gray-50 shadow-sm">
+                    <div className="w-24 h-32 bg-gray-50 dark:bg-slate-800 rounded-2xl overflow-hidden flex-shrink-0 border border-gray-50 dark:border-slate-700 shadow-sm">
                       <img
                         src={livro.capa || '/img/placeholder.png'}
                         className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                       />
                     </div>
                     <div className="flex flex-col justify-center grow overflow-hidden text-left">
-                      <span className="text-[9px] font-black text-denin uppercase tracking-widest mb-1">
+                      <span className="text-[9px] font-black text-denin dark:text-[#02cbfe] uppercase tracking-widest mb-1">
                         {livro.nome_assunto}
                       </span>
-                      <h3 className="font-bold text-lg text-gray-900 group-hover:text-denin truncate">
+                      <h3 className="font-bold text-lg text-gray-900 dark:text-slate-100 group-hover:text-denin dark:group-hover:text-[#02cbfe] truncate">
                         {livro.titulo}
                       </h3>
-                      <p className="text-gray-500 text-sm flex items-center gap-2 mb-2 font-medium">
-                        <User size={14} className="text-denin" />{' '}
+                      <p className="text-gray-500 dark:text-slate-300 text-sm flex items-center gap-2 mb-2 font-medium">
+                        <User size={14} className="text-denin dark:text-[#02cbfe]" />{' '}
                         {livro.nomes_autores}
                       </p>
-                      <p className="text-[11px] text-gray-400 line-clamp-2 italic">
+                      <p className="text-[11px] text-gray-400 dark:text-slate-400 line-clamp-2 italic">
                         {livro.nota_resumo || 'Descrição não disponível.'}
                       </p>
                     </div>
-                    <div className="flex items-center justify-center sm:pl-6 sm:border-l border-gray-50">
-                      <div className="w-12 h-12 rounded-full bg-gray-50 flex items-center justify-center text-gray-400 group-hover:bg-denin group-hover:text-white transition-all shadow-sm">
+                    <div className="flex items-center justify-center sm:pl-6 sm:border-l border-gray-50 dark:border-slate-700">
+                      <div className="w-12 h-12 rounded-full bg-gray-50 dark:bg-slate-800 flex items-center justify-center text-gray-400 dark:text-slate-300 group-hover:bg-denin dark:group-hover:bg-[#02cbfe] group-hover:text-white dark:group-hover:text-slate-900 transition-all shadow-sm">
                         <ChevronRight size={24} />
                       </div>
                     </div>
@@ -260,7 +260,7 @@ function SearchContent() {
 
 export default function ResultadosPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-white font-sans overflow-x-hidden">
+    <div className="min-h-screen flex flex-col bg-white dark:bg-[#202b38] font-sans overflow-x-hidden transition-colors">
       <BackgroundShapes />
       <Header />
       <main className="grow">

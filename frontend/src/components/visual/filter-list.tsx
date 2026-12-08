@@ -26,7 +26,7 @@ export default function FilterList({
     <ul className="space-y-1 mt-2">
       {/* Mensagem caso não existam itens para o filtro */}
       {items.length === 0 && (
-        <li className="text-xs text-gray-400 italic px-3 py-2 bg-gray-50 rounded-lg">
+        <li className="text-xs text-gray-400 dark:text-slate-400 italic px-3 py-2 bg-gray-50 dark:bg-slate-800 rounded-lg">
           Nenhuma opção disponível
         </li>
       )}
@@ -39,7 +39,7 @@ export default function FilterList({
             className={`w-full text-left text-sm py-2 px-3 rounded-xl transition-all flex justify-between items-center group ${
               selectedValue === item
                 ? 'bg-denin text-white font-bold shadow-md shadow-denin/20'
-                : 'text-gray-600 hover:bg-gray-100 hover:text-denin'
+                : 'text-gray-600 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-slate-700 hover:text-denin dark:hover:text-[#02cbfe]'
             }`}
           >
             <span className="truncate pr-2">{item}</span>
@@ -54,7 +54,7 @@ export default function FilterList({
       {items.length > limit && (
         <button
           onClick={onToggleShowAll}
-          className="text-[11px] font-bold text-denin mt-2 flex items-center gap-1 hover:bg-denin/5 py-1 px-3 rounded-lg transition-colors"
+          className="text-[11px] font-bold text-denin dark:text-[#02cbfe] mt-2 flex items-center gap-1 hover:bg-denin/5 dark:hover:bg-[#02cbfe]/10 py-1 px-3 rounded-lg transition-colors"
         >
           {showAll ? (
             <>
