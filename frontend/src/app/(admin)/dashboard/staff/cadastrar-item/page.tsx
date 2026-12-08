@@ -121,15 +121,15 @@ export default function CadastrarItem() {
       <div className="flex items-center gap-4">
         <Link
           href="/dashboard/staff/"
-          className="p-2 hover:bg-gray-100 rounded-full transition-all"
+          className="p-2 hover:bg-gray-100 dark:hover:bg-slate-800 rounded-full transition-all"
         >
-          <ArrowLeft size={20} className="text-gray-500" />
+          <ArrowLeft size={20} className="text-gray-500 dark:text-slate-300" />
         </Link>
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">
+          <h1 className="text-2xl font-bold text-gray-900 dark:text-slate-100">
             Cadastrar Novo Item
           </h1>
-          <p className="text-sm text-gray-500 font-medium">
+          <p className="text-sm text-gray-500 dark:text-slate-400 font-medium">
             Adicione uma nova obra bibliográfica ao sistema.
           </p>
         </div>
@@ -137,35 +137,35 @@ export default function CadastrarItem() {
 
       <form
         onSubmit={handleSubmit}
-        className="bg-white p-10 rounded-[2.5rem] border border-gray-200 shadow-sm space-y-10"
+        className="bg-white dark:bg-slate-900 p-10 rounded-[2.5rem] border border-gray-200 dark:border-[#02cbfe]/30 shadow-sm space-y-10"
       >
         {/* Seção 1: Identificação e Busca Dinâmica */}
         <div className="space-y-6">
-          <h2 className="text-[10px] font-black text-gray-400 uppercase tracking-widest flex items-center gap-2">
+          <h2 className="text-[10px] dark:text-base font-black text-gray-400 dark:text-slate-100 uppercase tracking-widest flex items-center gap-2">
             <FileText size={14} /> Identificação da Obra
           </h2>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             <div className="space-y-1 lg:col-span-2">
-              <label className="text-xs font-bold text-gray-600">
+              <label className="text-xs font-bold text-gray-600 dark:text-slate-100">
                 Título do Livro
               </label>
               <input
                 name="titulo"
                 required
-                className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-denin outline-none"
+                className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-slate-300 bg-white dark:bg-slate-800 text-gray-900 dark:text-slate-100 placeholder:text-gray-400 dark:placeholder:text-slate-400 focus:ring-2 focus:ring-denin dark:focus:ring-[#02cbfe] dark:focus:border-[#02cbfe] outline-none"
                 placeholder="Ex: O Pequeno Príncipe"
               />
             </div>
 
             {/* Auto-complete Autor */}
             <div className="space-y-1 relative">
-              <label className="text-xs font-bold text-gray-600 flex items-center gap-1">
+              <label className="text-xs font-bold text-gray-600 dark:text-slate-100 flex items-center gap-1">
                 <User size={14} /> Autor Principal
               </label>
               <div className="relative">
                 <Search
-                  className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 dark:text-slate-400"
                   size={16}
                 />
                 <input
@@ -175,11 +175,11 @@ export default function CadastrarItem() {
                   onChange={(e) => setBuscaAutor(e.target.value)}
                   onFocus={() => setAutorSelecionado(null)}
                   placeholder="Buscar autor..."
-                  className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-denin outline-none"
+                  className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 dark:border-slate-300 bg-white dark:bg-slate-800 text-gray-900 dark:text-slate-100 placeholder:text-gray-400 dark:placeholder:text-slate-400 focus:ring-2 focus:ring-denin dark:focus:ring-[#02cbfe] dark:focus:border-[#02cbfe] outline-none"
                 />
               </div>
               {autoresFiltrados.length > 0 && (
-                <div className="absolute z-10 w-full bg-white border border-gray-100 rounded-xl mt-1 shadow-xl max-h-48 overflow-y-auto">
+                <div className="absolute z-10 w-full bg-white dark:bg-slate-800 border border-gray-100 dark:border-slate-600 rounded-xl mt-1 shadow-xl max-h-48 overflow-y-auto">
                   {autoresFiltrados.map((a) => (
                     <div
                       key={a.id_autor}
@@ -187,7 +187,7 @@ export default function CadastrarItem() {
                         setAutorSelecionado(a);
                         setBuscaAutor(a.nome_autor);
                       }}
-                      className="p-3 hover:bg-gray-50 cursor-pointer text-sm border-b last:border-0"
+                      className="p-3 hover:bg-gray-50 dark:hover:bg-slate-700 cursor-pointer text-sm text-gray-900 dark:text-slate-100 border-b border-gray-100 dark:border-slate-700 last:border-0"
                     >
                       {a.nome_autor}
                     </div>
@@ -198,12 +198,12 @@ export default function CadastrarItem() {
 
             {/* Auto-complete Assunto */}
             <div className="space-y-1 relative">
-              <label className="text-xs font-bold text-gray-600 flex items-center gap-1">
+              <label className="text-xs font-bold text-gray-600 dark:text-slate-100 flex items-center gap-1">
                 <Tag size={14} /> Assunto / Categoria
               </label>
               <div className="relative">
                 <Search
-                  className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 dark:text-slate-400"
                   size={16}
                 />
                 <input
@@ -215,11 +215,11 @@ export default function CadastrarItem() {
                   onChange={(e) => setBuscaAssunto(e.target.value)}
                   onFocus={() => setAssuntoSelecionado(null)}
                   placeholder="Buscar assunto..."
-                  className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-denin outline-none"
+                  className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 dark:border-slate-300 bg-white dark:bg-slate-800 text-gray-900 dark:text-slate-100 placeholder:text-gray-400 dark:placeholder:text-slate-400 focus:ring-2 focus:ring-denin dark:focus:ring-[#02cbfe] dark:focus:border-[#02cbfe] outline-none"
                 />
               </div>
               {assuntosFiltrados.length > 0 && (
-                <div className="absolute z-10 w-full bg-white border border-gray-100 rounded-xl mt-1 shadow-xl max-h-48 overflow-y-auto">
+                <div className="absolute z-10 w-full bg-white dark:bg-slate-800 border border-gray-100 dark:border-slate-600 rounded-xl mt-1 shadow-xl max-h-48 overflow-y-auto">
                   {assuntosFiltrados.map((s) => (
                     <div
                       key={s.id_assunto}
@@ -227,7 +227,7 @@ export default function CadastrarItem() {
                         setAssuntoSelecionado(s);
                         setBuscaAssunto(s.nome_assunto);
                       }}
-                      className="p-3 hover:bg-gray-50 cursor-pointer text-sm border-b last:border-0"
+                      className="p-3 hover:bg-gray-50 dark:hover:bg-slate-700 cursor-pointer text-sm text-gray-900 dark:text-slate-100 border-b border-gray-100 dark:border-slate-700 last:border-0"
                     >
                       {s.nome_assunto}
                     </div>
@@ -239,54 +239,54 @@ export default function CadastrarItem() {
         </div>
 
         {/* Seção 2: Publicação e Descrição Física */}
-        <div className="space-y-6 pt-6 border-t border-gray-50">
-          <h2 className="text-[10px] font-black text-gray-400 uppercase tracking-widest flex items-center gap-2">
+        <div className="space-y-6 pt-6 border-t border-gray-50 dark:border-slate-700">
+          <h2 className="text-[10px] dark:text-base font-black text-gray-400 dark:text-slate-100 uppercase tracking-widest flex items-center gap-2">
             <Building size={14} /> Dados Técnicos
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             <div className="space-y-1">
-              <label className="text-xs font-bold text-gray-600 flex flex-row gap-2">
+              <label className="text-xs font-bold text-gray-600 dark:text-slate-100 flex flex-row gap-2">
                 <Building2 size={14} />
                 Editora
               </label>
               <input
                 name="editora"
                 required
-                className="w-full px-4 py-3 rounded-xl border border-gray-200 outline-none"
+                className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-slate-300 bg-white dark:bg-slate-800 text-gray-900 dark:text-slate-100 placeholder:text-gray-400 dark:placeholder:text-slate-400 focus:ring-2 focus:ring-denin dark:focus:ring-[#02cbfe] dark:focus:border-[#02cbfe] outline-none"
                 placeholder="Ex: Companhia das Letras"
               />
             </div>
             <div className="space-y-1">
-              <label className="text-xs font-bold text-gray-600 flex flex-row gap-2">
+              <label className="text-xs font-bold text-gray-600 dark:text-slate-100 flex flex-row gap-2">
                 <MapPin size={14} />
                 Cidade
               </label>
               <input
                 name="cidade_publicacao"
-                className="w-full px-4 py-3 rounded-xl border border-gray-200 outline-none"
+                className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-slate-300 bg-white dark:bg-slate-800 text-gray-900 dark:text-slate-100 placeholder:text-gray-400 dark:placeholder:text-slate-400 focus:ring-2 focus:ring-denin dark:focus:ring-[#02cbfe] dark:focus:border-[#02cbfe] outline-none"
                 placeholder="Ex: São Paulo"
               />
             </div>
             <div className="space-y-1">
-              <label className="text-xs font-bold text-gray-600 flex items-center gap-1">
+              <label className="text-xs font-bold text-gray-600 dark:text-slate-100 flex items-center gap-1">
                 <Calendar size={14} /> Ano
               </label>
               <input
                 name="ano_publicacao"
                 type="number"
                 required
-                className="w-full px-4 py-3 rounded-xl border border-gray-200 outline-none"
+                className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-slate-300 bg-white dark:bg-slate-800 text-gray-900 dark:text-slate-100 placeholder:text-gray-400 dark:placeholder:text-slate-400 focus:ring-2 focus:ring-denin dark:focus:ring-[#02cbfe] dark:focus:border-[#02cbfe] outline-none"
                 placeholder="2024"
               />
             </div>
             <div className="space-y-1">
-              <label className="text-xs font-bold text-gray-600 flex items-center gap-1">
+              <label className="text-xs font-bold text-gray-600 dark:text-slate-100 flex items-center gap-1">
                 <NotebookPen size={14} /> Descrição Física
               </label>
               <input
                 name="descricao_fisica"
-                className="w-full px-4 py-3 rounded-xl border border-gray-200 outline-none"
+                className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-slate-300 bg-white dark:bg-slate-800 text-gray-900 dark:text-slate-100 placeholder:text-gray-400 dark:placeholder:text-slate-400 focus:ring-2 focus:ring-denin dark:focus:ring-[#02cbfe] dark:focus:border-[#02cbfe] outline-none"
                 placeholder="Ex: 256p. 21cm."
               />
             </div>
@@ -294,29 +294,29 @@ export default function CadastrarItem() {
         </div>
 
         {/* Seção 3: Mídia */}
-        <div className="space-y-6 pt-6 border-t border-gray-50">
-          <h2 className="text-[10px] font-black text-gray-400 uppercase tracking-widest flex items-center gap-2">
+        <div className="space-y-6 pt-6 border-t border-gray-50 dark:border-slate-700">
+          <h2 className="text-[10px] dark:text-base font-black text-gray-400 dark:text-slate-100 uppercase tracking-widest flex items-center gap-2">
             <ImageIcon size={14} /> Mídia e Resumo
           </h2>
           <div className="grid grid-cols-1 gap-6">
             <div className="space-y-1">
-              <label className="text-xs font-bold text-gray-600">
+              <label className="text-xs font-bold text-gray-600 dark:text-slate-100">
                 URL da Capa
               </label>
               <input
                 name="capa"
-                className="w-full px-4 py-3 rounded-xl border border-gray-200 outline-none resize-none"
+                className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-slate-300 bg-white dark:bg-slate-800 text-gray-900 dark:text-slate-100 placeholder:text-gray-400 dark:placeholder:text-slate-400 focus:ring-2 focus:ring-denin dark:focus:ring-[#02cbfe] dark:focus:border-[#02cbfe] outline-none resize-none"
                 placeholder="https://link-da-imagem.com/capa.jpg"
               />
             </div>
             <div className="space-y-1">
-              <label className="text-xs font-bold text-gray-600">
+              <label className="text-xs font-bold text-gray-600 dark:text-slate-100">
                 Resumo / Sinopse
               </label>
               <textarea
                 name="nota_resumo"
                 rows={4}
-                className="w-full px-4 py-3 rounded-xl border border-gray-200 outline-none resize-none"
+                className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-slate-300 bg-white dark:bg-slate-800 text-gray-900 dark:text-slate-100 placeholder:text-gray-400 dark:placeholder:text-slate-400 focus:ring-2 focus:ring-denin dark:focus:ring-[#02cbfe] dark:focus:border-[#02cbfe] outline-none resize-none"
                 placeholder="Descreva brevemente a obra..."
               ></textarea>
             </div>
@@ -327,7 +327,7 @@ export default function CadastrarItem() {
           <button
             type="submit"
             disabled={isSubmitting || loadingData}
-            className="w-full max-w-xs bg-denin text-white py-5 rounded-3xl font-bold flex items-center justify-center gap-3 hover:bg-blue-800 transition-all shadow-xl shadow-denin/20 active:scale-[0.98]"
+            className="w-full max-w-xs bg-denin dark:bg-[#02cbfe] text-white dark:text-slate-900 py-5 rounded-3xl font-bold flex items-center justify-center gap-3 hover:bg-blue-800 dark:hover:bg-[#02cbfe]/90 transition-all shadow-xl shadow-denin/20 active:scale-[0.98]"
           >
             {isSubmitting ? (
               <Loader2 className="animate-spin" />

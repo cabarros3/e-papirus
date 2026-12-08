@@ -126,80 +126,80 @@ export default function GerenciarExemplares() {
   const getDisponibilidadeColor = (disp: string) => {
     switch (disp) {
       case 'disponivel':
-        return 'text-green-600 bg-green-50';
+        return 'text-green-600 bg-green-50 dark:text-green-300 dark:bg-green-500/10';
       case 'emprestado':
-        return 'text-blue-600 bg-blue-50';
+        return 'text-blue-600 bg-blue-50 dark:text-blue-300 dark:bg-blue-500/10';
       case 'reservado':
-        return 'text-yellow-600 bg-yellow-50';
+        return 'text-yellow-600 bg-yellow-50 dark:text-yellow-300 dark:bg-yellow-500/10';
       default:
-        return 'text-gray-600 bg-gray-50';
+        return 'text-gray-600 bg-gray-50 dark:text-slate-300 dark:bg-slate-800';
     }
   };
 
   if (loading)
     return (
-      <div className="min-h-screen flex items-center justify-center font-sans">
+      <div className="min-h-screen flex items-center justify-center font-sans text-gray-700 dark:text-slate-100">
         Carregando...
       </div>
     );
 
   return (
     // Alterado para px-8 (32px)
-    <div className="min-h-screen bg-gray-50 py-2 px-8 font-sans text-gray-700">
+    <div className="min-h-screen bg-gray-50 dark:bg-slate-950 py-2 px-8 font-sans text-gray-700 dark:text-slate-100">
       <div className="max-w-7xl mx-auto">
         {/* Header - Alinhamento idêntico ao "Consulta ao Acervo" */}
         <div className="flex items-center gap-4 mb-8">
           <Link
             href="/dashboard/staff"
-            className="p-2 hover:bg-gray-100 rounded-full transition-all"
+            className="p-2 hover:bg-gray-100 dark:hover:bg-slate-800 rounded-full transition-all"
           >
-            <ArrowLeft size={20} className="text-gray-500" />
+            <ArrowLeft size={20} className="text-gray-500 dark:text-slate-300" />
           </Link>
           <div>
-            <h1 className="text-2xl font-poppins font-bold text-gray-900 tracking-tight">
+            <h1 className="text-2xl font-poppins font-bold text-gray-900 dark:text-slate-100 tracking-tight">
               Gerenciar Exemplares
             </h1>
-            <p className="text-sm text-gray-500 font-medium">
+            <p className="text-sm text-gray-500 dark:text-slate-400 font-medium">
               Categorização de acervo e controle de localização.
             </p>
           </div>
         </div>
 
         {/* Form Section - px-8 interno para manter os 32px */}
-        <div className="bg-white rounded-lg shadow-sm p-8 mb-8 border border-gray-100">
-          <h2 className="text-xs font-poppins font-bold text-gray-400 uppercase tracking-widest mb-6">
+        <div className="bg-white dark:bg-slate-900 rounded-lg shadow-sm p-8 mb-8 border border-gray-100 dark:border-[#02cbfe]/30">
+          <h2 className="text-xs font-poppins font-bold text-gray-400 dark:text-slate-100 uppercase tracking-widest mb-6">
             Novo Exemplar
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-end">
             <div className="md:col-span-5">
-              <label className="block text-sm font-medium text-gray-600 mb-2 ml-1">
+              <label className="block text-sm font-medium text-gray-600 dark:text-slate-100 mb-2 ml-1">
                 Nome da Obra
               </label>
               <div className="relative">
                 <select
-                  className="w-full h-11 px-4 border border-gray-200 rounded-xl appearance-none bg-gray-50 focus:bg-white focus:ring-2 focus:ring-blue-500 outline-none transition-all text-sm"
+                  className="w-full h-11 px-4 border border-gray-200 dark:border-slate-300 rounded-xl appearance-none bg-gray-50 dark:bg-slate-800 focus:bg-white dark:focus:bg-slate-700 focus:ring-2 focus:ring-blue-500 dark:focus:ring-[#02cbfe] outline-none transition-all text-sm text-gray-900 dark:text-slate-100"
                   value={idLivro}
                   onChange={(e) => setIdLivro(e.target.value)}
                 >
-                  <option value="">Selecione uma obra</option>
+                  <option value="" className="dark:bg-slate-800">Selecione uma obra</option>
                   {livrosDisponiveis.map((livro) => (
-                    <option key={livro.id_livro} value={livro.id_livro}>
+                    <option key={livro.id_livro} value={livro.id_livro} className="dark:bg-slate-800">
                       {livro.titulo}
                     </option>
                   ))}
                 </select>
-                <ChevronDown className="absolute right-3 top-3.5 w-4 h-4 text-gray-400 pointer-events-none" />
+                <ChevronDown className="absolute right-3 top-3.5 w-4 h-4 text-gray-400 dark:text-slate-400 pointer-events-none" />
               </div>
             </div>
 
             <div className="md:col-span-5">
-              <label className="block text-sm font-medium text-gray-600 mb-2 ml-1">
+              <label className="block text-sm font-medium text-gray-600 dark:text-slate-100 mb-2 ml-1">
                 Localização
               </label>
               <input
                 type="text"
-                className="w-full h-11 px-4 border border-gray-200 rounded-xl bg-gray-50 focus:bg-white focus:ring-2 focus:ring-blue-500 outline-none transition-all text-sm"
+                className="w-full h-11 px-4 border border-gray-200 dark:border-slate-300 rounded-xl bg-gray-50 dark:bg-slate-800 text-gray-900 dark:text-slate-100 placeholder:text-gray-400 dark:placeholder:text-slate-400 focus:bg-white dark:focus:bg-slate-700 focus:ring-2 focus:ring-blue-500 dark:focus:ring-[#02cbfe] outline-none transition-all text-sm"
                 value={localizacao}
                 onChange={(e) => setLocalizacao(e.target.value)}
                 placeholder="Ex: Biblioteca Central"
@@ -209,7 +209,7 @@ export default function GerenciarExemplares() {
             <div className="md:col-span-2">
               <button
                 onClick={handleAdd}
-                className="w-full h-11 bg-blue-600 text-white rounded-xl font-semibold hover:bg-blue-700 transition-all flex items-center justify-center gap-2 shadow-sm shadow-blue-100"
+                className="w-full h-11 bg-blue-600 dark:bg-[#02cbfe] text-white dark:text-slate-900 rounded-xl font-semibold hover:bg-blue-700 dark:hover:bg-[#02cbfe]/90 transition-all flex items-center justify-center gap-2 shadow-sm shadow-blue-100 dark:shadow-[#02cbfe]/10"
               >
                 <Plus className="w-5 h-5" />
                 Adicionar
@@ -219,67 +219,67 @@ export default function GerenciarExemplares() {
         </div>
 
         {/* Lista agrupada */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+        <div className="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-gray-200 dark:border-slate-800 overflow-hidden">
           {livrosComExemplares.length === 0 ? (
-            <div className="px-8 py-12 text-center text-gray-400">
+            <div className="px-8 py-12 text-center text-gray-400 dark:text-slate-400">
               Nenhum registro encontrado.
             </div>
           ) : (
             livrosComExemplares.map((livro) => (
               <div
                 key={livro.id_livro}
-                className="border-b border-gray-100 last:border-b-0"
+                className="border-b border-gray-100 dark:border-slate-800 last:border-b-0"
               >
                 <div
-                  className="flex items-center gap-4 px-8 py-5 hover:bg-gray-50/50 cursor-pointer transition-colors"
+                  className="flex items-center gap-4 px-8 py-5 hover:bg-gray-50/50 dark:hover:bg-slate-800/60 cursor-pointer transition-colors"
                   onClick={() => toggleBook(livro.id_livro)}
                 >
                   {expandedBooks.has(livro.id_livro) ? (
-                    <ChevronDown className="w-5 h-5 text-gray-400" />
+                    <ChevronDown className="w-5 h-5 text-gray-400 dark:text-slate-400" />
                   ) : (
-                    <ChevronRight className="w-5 h-5 text-gray-400" />
+                    <ChevronRight className="w-5 h-5 text-gray-400 dark:text-slate-400" />
                   )}
-                  <div className="p-2.5 bg-blue-50 rounded-xl">
-                    <Book className="w-5 h-5 text-blue-600" />
+                  <div className="p-2.5 bg-blue-50 dark:bg-[#02cbfe]/10 rounded-xl">
+                    <Book className="w-5 h-5 text-blue-600 dark:text-[#02cbfe]" />
                   </div>
                   <div className="flex-1">
-                    <h3 className="font-poppins font-semibold text-gray-800 tracking-tight">
+                    <h3 className="font-poppins font-semibold text-gray-800 dark:text-slate-100 tracking-tight">
                       {livro.titulo}
                     </h3>
-                    <p className="text-xs text-gray-400 font-medium uppercase tracking-tighter">
+                    <p className="text-xs text-gray-400 dark:text-slate-400 font-medium uppercase tracking-tighter">
                       {livro.editora}
                     </p>
                   </div>
-                  <span className="px-3 py-1 bg-gray-100 text-gray-600 rounded-lg text-[11px] font-bold">
+                  <span className="px-3 py-1 bg-gray-100 dark:bg-slate-800 text-gray-600 dark:text-slate-300 rounded-lg text-[11px] font-bold">
                     {livro.exemplares.length}{' '}
                     {livro.exemplares.length === 1 ? 'Exemplar' : 'Exemplares'}
                   </span>
                 </div>
 
                 {expandedBooks.has(livro.id_livro) && (
-                  <div className="overflow-x-auto border-t border-gray-50">
+                  <div className="overflow-x-auto border-t border-gray-50 dark:border-slate-800">
                     <table className="w-full text-sm">
-                      <thead className="bg-gray-50/50">
-                        <tr className="text-gray-400 font-bold text-[11px] uppercase tracking-widest">
+                      <thead className="bg-gray-50/50 dark:bg-slate-800/70">
+                        <tr className="text-gray-400 dark:text-slate-400 font-bold text-[11px] uppercase tracking-widest">
                           <th className="px-8 py-4 text-left">Nº Exemplar</th>
                           <th className="px-8 py-4 text-left">Localização</th>
                           <th className="px-8 py-4 text-left">Status</th>
                           <th className="px-8 py-4 text-right">Ações</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-gray-50">
+                      <tbody className="divide-y divide-gray-50 dark:divide-slate-800">
                         {livro.exemplares.map((exemplar) => (
                           <tr
                             key={exemplar.id_exemplar}
-                            className="group hover:bg-gray-50/30 transition-colors"
+                            className="group hover:bg-gray-50/30 dark:hover:bg-slate-800/50 transition-colors"
                           >
-                            <td className="px-8 py-4 font-mono text-xs text-gray-500">
+                            <td className="px-8 py-4 font-mono text-xs text-gray-500 dark:text-slate-400">
                               #{exemplar.numero_exemplar}
                             </td>
-                            <td className="px-8 py-4 text-gray-600">
+                            <td className="px-8 py-4 text-gray-600 dark:text-slate-300">
                               {editingId === exemplar.id_exemplar ? (
                                 <input
-                                  className="w-full p-2 border rounded-lg outline-none focus:ring-2 focus:ring-blue-500"
+                                  className="w-full p-2 border border-gray-200 dark:border-slate-600 rounded-lg bg-white dark:bg-slate-800 text-gray-900 dark:text-slate-100 outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-[#02cbfe]"
                                   value={tempData.localizacao || ''}
                                   onChange={(e) =>
                                     setTempData({
@@ -295,7 +295,7 @@ export default function GerenciarExemplares() {
                             <td className="px-8 py-4">
                               {editingId === exemplar.id_exemplar ? (
                                 <select
-                                  className="w-full p-2 border rounded-lg outline-none"
+                                  className="w-full p-2 border border-gray-200 dark:border-slate-600 rounded-lg bg-white dark:bg-slate-800 text-gray-900 dark:text-slate-100 outline-none"
                                   value={tempData.disponibilidade || ''}
                                   onChange={(e) =>
                                     setTempData({
@@ -327,13 +327,13 @@ export default function GerenciarExemplares() {
                                           livro.id_livro
                                         )
                                       }
-                                      className="text-green-600 p-1.5 hover:bg-green-50 rounded-lg"
+                                      className="text-green-600 dark:text-green-400 p-1.5 hover:bg-green-50 dark:hover:bg-green-500/10 rounded-lg"
                                     >
                                       <Save size={18} />
                                     </button>
                                     <button
                                       onClick={() => setEditingId(null)}
-                                      className="text-gray-400 p-1.5 hover:bg-gray-100 rounded-lg"
+                                      className="text-gray-400 dark:text-slate-400 p-1.5 hover:bg-gray-100 dark:hover:bg-slate-700 rounded-lg"
                                     >
                                       <X size={18} />
                                     </button>
@@ -345,7 +345,7 @@ export default function GerenciarExemplares() {
                                         setEditingId(exemplar.id_exemplar);
                                         setTempData(exemplar);
                                       }}
-                                      className="text-blue-600 p-1.5 hover:bg-blue-50 rounded-lg"
+                                      className="text-blue-600 dark:text-[#02cbfe] p-1.5 hover:bg-blue-50 dark:hover:bg-[#02cbfe]/10 rounded-lg"
                                     >
                                       <Edit3 size={18} />
                                     </button>
@@ -353,7 +353,7 @@ export default function GerenciarExemplares() {
                                       onClick={() =>
                                         handleDelete(exemplar.id_exemplar)
                                       }
-                                      className="text-gray-500 p-1.5 hover:bg-red-100 rounded-lg"
+                                      className="text-gray-500 dark:text-slate-400 p-1.5 hover:bg-red-100 dark:hover:bg-red-500/10 rounded-lg"
                                     >
                                       <Trash2 size={18} />
                                     </button>
