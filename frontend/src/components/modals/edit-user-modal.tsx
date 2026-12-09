@@ -86,19 +86,19 @@ export function ModalEditarUsuario({
 
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="bg-white w-full max-w-2xl rounded-[2.5rem] shadow-2xl relative overflow-hidden animate-in zoom-in-95 duration-200">
-        <div className="px-8 py-6 border-b border-gray-100 flex justify-between items-center bg-gray-50/50">
+      <div className="bg-white dark:bg-slate-900 w-full max-w-2xl rounded-[2.5rem] shadow-2xl relative overflow-hidden animate-in zoom-in-95 duration-200">
+        <div className="px-8 py-6 border-b border-gray-100 dark:border-slate-700 flex justify-between items-center bg-gray-50/50 dark:bg-slate-800/70">
           <div>
-            <h2 className="text-xl font-bold text-gray-900 uppercase">
+            <h2 className="text-xl font-bold text-gray-900 dark:text-slate-100 uppercase">
               Editar Usuário
             </h2>
-            <p className="text-xs text-gray-500 font-medium">
+            <p className="text-xs text-gray-500 dark:text-slate-400 font-medium">
               ID: #{usuario.id_pessoa}
             </p>
           </div>
           <button
             onClick={onClose}
-            className="p-2 hover:bg-gray-200 rounded-full transition-colors text-gray-400"
+            className="p-2 hover:bg-gray-200 dark:hover:bg-slate-700 rounded-full transition-colors text-gray-400 dark:text-slate-400"
           >
             <X size={24} />
           </button>
@@ -107,19 +107,19 @@ export function ModalEditarUsuario({
         <form onSubmit={handleSubmit} className="p-8 space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="md:col-span-2 space-y-1">
-              <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest flex items-center gap-2">
+              <label className="text-[10px] font-black text-gray-400 dark:text-slate-400 uppercase tracking-widest flex items-center gap-2">
                 <UserIcon size={12} /> Nome Completo
               </label>
               <input
                 name="nome"
                 defaultValue={usuario.nome}
                 required
-                className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-denin outline-none font-bold text-gray-700"
+                className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 focus:ring-2 focus:ring-denin dark:focus:ring-[#02cbfe] dark:focus:border-[#02cbfe] outline-none font-bold text-gray-700 dark:text-slate-100"
               />
             </div>
 
             <div className="space-y-1">
-              <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest flex items-center gap-2">
+              <label className="text-[10px] font-black text-gray-400 dark:text-slate-400 uppercase tracking-widest flex items-center gap-2">
                 <Mail size={12} /> Email
               </label>
               <input
@@ -127,12 +127,12 @@ export function ModalEditarUsuario({
                 type="email"
                 defaultValue={usuario.email}
                 required
-                className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-denin outline-none font-bold text-gray-700"
+                className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 focus:ring-2 focus:ring-denin dark:focus:ring-[#02cbfe] dark:focus:border-[#02cbfe] outline-none font-bold text-gray-700 dark:text-slate-100"
               />
             </div>
 
             <div className="space-y-1">
-              <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest flex items-center gap-2">
+              <label className="text-[10px] font-black text-gray-400 dark:text-slate-400 uppercase tracking-widest flex items-center gap-2">
                 <Phone size={12} /> Telefone
               </label>
               <input
@@ -142,36 +142,36 @@ export function ModalEditarUsuario({
                 onChange={handleTelefoneChange}
                 value={telefone}
                 maxLength={15}
-                className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-denin outline-none font-bold text-gray-700"
+                className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 focus:ring-2 focus:ring-denin dark:focus:ring-[#02cbfe] dark:focus:border-[#02cbfe] outline-none font-bold text-gray-700 dark:text-slate-100"
               />
             </div>
 
             <div className="space-y-1">
-              <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest flex items-center gap-2">
+              <label className="text-[10px] font-black text-gray-400 dark:text-slate-400 uppercase tracking-widest flex items-center gap-2">
                 <Fingerprint size={12} /> CPF
               </label>
               <input
                 name="cpf"
                 defaultValue={usuario.cpf}
                 required
-                className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-denin outline-none font-bold text-gray-700"
+                className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 focus:ring-2 focus:ring-denin dark:focus:ring-[#02cbfe] dark:focus:border-[#02cbfe] outline-none font-bold text-gray-700 dark:text-slate-100"
               />
             </div>
 
             <div className="space-y-1">
-              <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest flex items-center gap-2">
+              <label className="text-[10px] font-black text-gray-400 dark:text-slate-400 uppercase tracking-widest flex items-center gap-2">
                 <IdCard size={12} /> Matrícula
               </label>
               <input
                 name="matricula"
                 defaultValue={usuario.matricula}
                 required
-                className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-denin outline-none font-bold text-gray-700"
+                className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 focus:ring-2 focus:ring-denin dark:focus:ring-[#02cbfe] dark:focus:border-[#02cbfe] outline-none font-bold text-gray-700 dark:text-slate-100"
               />
             </div>
 
             <div className="space-y-1">
-              <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest flex items-center gap-2">
+              <label className="text-[10px] font-black text-gray-400 dark:text-slate-400 uppercase tracking-widest flex items-center gap-2">
                 <Filter size={12} /> Tipo
               </label>
               <select
@@ -180,27 +180,42 @@ export function ModalEditarUsuario({
                 onChange={(e) =>
                   setTipoSelecionado(e.target.value as TipoPessoa)
                 }
-                className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-denin outline-none font-bold text-gray-700 bg-white"
+                className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-slate-700 focus:ring-2 focus:ring-denin dark:focus:ring-[#02cbfe] dark:focus:border-[#02cbfe] outline-none font-bold text-gray-700 dark:text-slate-100 bg-white dark:bg-slate-800"
               >
-                <option value="aluno">Aluno</option>
-                <option value="professor">Professor</option>
-                <option value="funcionario">Funcionário</option>
+                <option value="aluno" className="dark:bg-slate-800">
+                  Aluno
+                </option>
+                <option value="professor" className="dark:bg-slate-800">
+                  Professor
+                </option>
+                <option value="funcionario" className="dark:bg-slate-800">
+                  Funcionário
+                </option>
               </select>
             </div>
 
             {tipoSelecionado === 'funcionario' && (
               <div className="space-y-1 animate-in slide-in-from-top-2">
-                <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest flex items-center gap-2">
+                <label className="text-[10px] font-black text-gray-400 dark:text-slate-400 uppercase tracking-widest flex items-center gap-2">
                   <Briefcase size={12} /> Cargo
                 </label>
                 <select
                   name="cargo"
                   defaultValue={usuario.cargo || 'bibliotecario'}
-                  className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-denin outline-none font-bold text-gray-700 bg-white"
+                  className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-slate-700 focus:ring-2 focus:ring-denin dark:focus:ring-[#02cbfe] dark:focus:border-[#02cbfe] outline-none font-bold text-gray-700 dark:text-slate-100 bg-white dark:bg-slate-800"
                 >
-                  <option value="bibliotecario">Bibliotecário</option>
-                  <option value="auxiliar">Auxiliar</option>
-                  <option value="estagiario">Estagiário</option>
+                  <option
+                    value="bibliotecario"
+                    className="dark:bg-slate-800"
+                  >
+                    Bibliotecário
+                  </option>
+                  <option value="auxiliar" className="dark:bg-slate-800">
+                    Auxiliar
+                  </option>
+                  <option value="estagiario" className="dark:bg-slate-800">
+                    Estagiário
+                  </option>
                 </select>
               </div>
             )}
@@ -210,15 +225,15 @@ export function ModalEditarUsuario({
             <button
               type="button"
               onClick={onClose}
-              className="flex-1 px-4 py-4 rounded-2xl font-bold text-gray-500 hover:bg-gray-100 transition-all"
+              className="flex-1 px-4 py-4 rounded-2xl font-bold text-gray-500 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-slate-800 transition-all"
             >
               Cancelar
             </button>
             <button
               type="submit"
               disabled={isSubmitting || isTelefoneIncompleto}
-              className={`flex-[2] bg-[#0056b3] text-white py-4 rounded-2xl font-bold flex items-center justify-center gap-2 transition-all shadow-xl shadow-blue-200/50
-                ${(isSubmitting || isTelefoneIncompleto) ? 'opacity-70 cursor-not-allowed' : 'hover:bg-[#004494] active:scale-[0.98]'}`}
+              className={`flex-[2] bg-[#0056b3] dark:bg-[#02cbfe] text-white dark:text-slate-900 py-4 rounded-2xl font-bold flex items-center justify-center gap-2 transition-all shadow-xl shadow-blue-200/50 dark:shadow-[#02cbfe]/10
+                ${(isSubmitting || isTelefoneIncompleto) ? 'opacity-70 cursor-not-allowed' : 'hover:bg-[#004494] dark:hover:bg-[#02cbfe]/90 active:scale-[0.98]'}`}
             >
               {isSubmitting ? (
                 <Loader2 className="animate-spin" />

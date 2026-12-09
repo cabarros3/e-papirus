@@ -101,15 +101,15 @@ export default function CadastrarPessoa() {
       <div className="flex items-center gap-4">
         <Link
           href="/dashboard/staff"
-          className="p-2 hover:bg-gray-100 rounded-full transition-all"
+          className="p-2 hover:bg-gray-100 dark:hover:bg-slate-800 rounded-full transition-all"
         >
-          <ArrowLeft size={20} className="text-gray-500" />
+          <ArrowLeft size={20} className="text-gray-500 dark:text-slate-300" />
         </Link>
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">
+          <h1 className="text-2xl font-bold text-gray-900 dark:text-slate-100">
             Cadastrar Novo Usuário
           </h1>
-          <p className="text-sm text-gray-500 font-medium">
+          <p className="text-sm text-gray-500 dark:text-slate-400 font-medium">
             Registre leitores ou membros da equipe no e-Papirus.
           </p>
         </div>
@@ -117,57 +117,57 @@ export default function CadastrarPessoa() {
 
       <form
         onSubmit={handleSubmit}
-        className="bg-white p-10 rounded-[2.5rem] border border-gray-200 shadow-sm space-y-10"
+        className="bg-white dark:bg-slate-900 p-10 rounded-[2.5rem] border border-gray-200 dark:border-[#02cbfe]/30 shadow-sm space-y-10"
       >
         {/* Seção 1: Dados Pessoais */}
         <div className="space-y-6">
-          <h2 className="text-[10px] font-black text-gray-400 uppercase tracking-widest flex items-center gap-2">
+          <h2 className="text-[10px] font-black text-gray-400 dark:text-slate-100 uppercase tracking-widest flex items-center gap-2">
             <User size={14} /> Informações Pessoais
           </h2>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             <div className="space-y-1 lg:col-span-2">
-              <label className="text-xs font-bold text-gray-600">
+              <label className="text-xs font-bold text-gray-600 dark:text-slate-100">
                 Nome Completo
               </label>
               <div className="relative">
                 <User
-                  className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 dark:text-slate-400"
                   size={16}
                 />
                 <input
                   name="nome"
                   required
-                  className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-denin outline-none"
+                  className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-gray-900 dark:text-slate-100 placeholder:text-gray-400 dark:placeholder:text-slate-500 focus:ring-2 focus:ring-denin dark:focus:ring-[#02cbfe] dark:focus:border-[#02cbfe] outline-none"
                   placeholder="Ex: Maria Oliveira Santos"
                 />
               </div>
             </div>
 
             <div className="space-y-1">
-              <label className="text-xs font-bold text-gray-600">E-mail</label>
+              <label className="text-xs font-bold text-gray-600 dark:text-slate-100">E-mail</label>
               <div className="relative">
                 <Mail
-                  className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 dark:text-slate-400"
                   size={16}
                 />
                 <input
                   name="email"
                   type="email"
                   required
-                  className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-denin outline-none"
+                  className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-gray-900 dark:text-slate-100 placeholder:text-gray-400 dark:placeholder:text-slate-500 focus:ring-2 focus:ring-denin dark:focus:ring-[#02cbfe] dark:focus:border-[#02cbfe] outline-none"
                   placeholder="exemplo@email.com"
                 />
               </div>
             </div>
 
             <div className="space-y-1">
-              <label className="text-xs font-bold text-gray-600">
+              <label className="text-xs font-bold text-gray-600 dark:text-slate-100">
                 Telefone
               </label>
               <div className="relative">
                 <Phone
-                  className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 dark:text-slate-400"
                   size={16}
                 />
                 <input
@@ -177,7 +177,7 @@ export default function CadastrarPessoa() {
                   onChange={handleTelefoneChange}
                   value={telefone}
                   maxLength={15}
-                  className="w-full px-4 py-2.5 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-300 text-gray-700 bg-white"
+                  className="w-full px-4 py-2.5 border border-gray-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-300 dark:focus:ring-[#02cbfe] text-gray-700 dark:text-slate-100 placeholder:text-gray-400 dark:placeholder:text-slate-500 bg-white dark:bg-slate-800"
                 />
               </div>
             </div>
@@ -185,68 +185,68 @@ export default function CadastrarPessoa() {
         </div>
 
         {/* Seção 2: Documentação e Perfil */}
-        <div className="space-y-6 pt-6 border-t border-gray-50">
-          <h2 className="text-[10px] font-black text-gray-400 uppercase tracking-widest flex items-center gap-2">
+        <div className="space-y-6 pt-6 border-t border-gray-50 dark:border-slate-700">
+          <h2 className="text-[10px] font-black text-gray-400 dark:text-slate-100 uppercase tracking-widest flex items-center gap-2">
             <Fingerprint size={14} /> Documentação e Perfil
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             <div className="space-y-1">
-              <label className="text-xs font-bold text-gray-600">CPF</label>
+              <label className="text-xs font-bold text-gray-600 dark:text-slate-100">CPF</label>
               <input
                 name="cpf"
                 required
-                className="w-full px-4 py-3 rounded-xl border border-gray-200 outline-none focus:ring-2 focus:ring-denin"
+                className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-gray-900 dark:text-slate-100 placeholder:text-gray-400 dark:placeholder:text-slate-500 outline-none focus:ring-2 focus:ring-denin dark:focus:ring-[#02cbfe] dark:focus:border-[#02cbfe]"
                 placeholder="000.000.000-00"
               />
             </div>
 
             <div className="space-y-1">
-              <label className="text-xs font-bold text-gray-600">
+              <label className="text-xs font-bold text-gray-600 dark:text-slate-100">
                 Matrícula
               </label>
               <input
                 name="matricula"
                 required
-                className="w-full px-4 py-3 rounded-xl border border-gray-200 outline-none focus:ring-2 focus:ring-denin"
+                className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-gray-900 dark:text-slate-100 placeholder:text-gray-400 dark:placeholder:text-slate-500 outline-none focus:ring-2 focus:ring-denin dark:focus:ring-[#02cbfe] dark:focus:border-[#02cbfe]"
                 placeholder="Ex: 2024.1.0001"
               />
             </div>
 
             <div className="space-y-1">
-              <label className="text-xs font-bold text-gray-600">
+              <label className="text-xs font-bold text-gray-600 dark:text-slate-100">
                 Tipo de Usuário
               </label>
               <select
                 value={tipoUsuario}
                 onChange={(e) => setTipoUsuario(e.target.value as TipoPessoa)}
-                className="w-full px-4 py-3 rounded-xl border border-gray-200 outline-none focus:ring-2 focus:ring-denin bg-white"
+                className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-slate-700 outline-none focus:ring-2 focus:ring-denin dark:focus:ring-[#02cbfe] focus:border-transparent bg-white dark:bg-slate-800 text-gray-900 dark:text-slate-100"
               >
-                <option value="aluno">Aluno</option>
-                <option value="professor">Professor</option>
-                <option value="funcionario">Funcionário</option>
+                <option value="aluno" className="dark:bg-slate-800">Aluno</option>
+                <option value="professor" className="dark:bg-slate-800">Professor</option>
+                <option value="funcionario" className="dark:bg-slate-800">Funcionário</option>
               </select>
             </div>
 
             {tipoUsuario === 'funcionario' && (
               <div className="space-y-1 animate-in slide-in-from-top-2 duration-300">
-                <label className="text-xs font-bold text-gray-600">
+                <label className="text-xs font-bold text-gray-600 dark:text-slate-100">
                   Cargo do Funcionário
                 </label>
                 <div className="relative">
                   <Briefcase
-                    className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 dark:text-slate-400"
                     size={16}
                   />
                   <select
                     name="cargo"
                     required
-                    className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 outline-none focus:ring-2 focus:ring-denin bg-white"
+                    className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 dark:border-slate-700 outline-none focus:ring-2 focus:ring-denin dark:focus:ring-[#02cbfe] focus:border-transparent bg-white dark:bg-slate-800 text-gray-900 dark:text-slate-100"
                   >
-                    <option value="">Selecione um cargo...</option>
-                    <option value="bibliotecario">Bibliotecário</option>
-                    <option value="auxiliar">Auxiliar</option>
-                    <option value="estagiario">Estagiário</option>
+                    <option value="" className="dark:bg-slate-800">Selecione um cargo...</option>
+                    <option value="bibliotecario" className="dark:bg-slate-800">Bibliotecário</option>
+                    <option value="auxiliar" className="dark:bg-slate-800">Auxiliar</option>
+                    <option value="estagiario" className="dark:bg-slate-800">Estagiário</option>
                   </select>
                 </div>
               </div>
@@ -255,44 +255,44 @@ export default function CadastrarPessoa() {
         </div>
 
         {/* Seção 3: Segurança */}
-        <div className="space-y-6 pt-6 border-t border-gray-50">
-          <h2 className="text-[10px] font-black text-gray-400 uppercase tracking-widest flex items-center gap-2">
+        <div className="space-y-6 pt-6 border-t border-gray-50 dark:border-slate-700">
+          <h2 className="text-[10px] font-black text-gray-400 dark:text-slate-100 uppercase tracking-widest flex items-center gap-2">
             <Lock size={14} /> Segurança e Acesso
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <div className="space-y-1">
-              <label className="text-xs font-bold text-gray-600">
+              <label className="text-xs font-bold text-gray-600 dark:text-slate-100">
                 Definir Senha
               </label>
               <div className="relative">
                 <Lock
-                  className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 dark:text-slate-400"
                   size={16}
                 />
                 <input
                   name="senha"
                   type="password"
                   required
-                  className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 outline-none focus:ring-2 focus:ring-denin"
+                  className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-gray-900 dark:text-slate-100 placeholder:text-gray-400 dark:placeholder:text-slate-500 outline-none focus:ring-2 focus:ring-denin dark:focus:ring-[#02cbfe] dark:focus:border-[#02cbfe]"
                   placeholder="Mínimo 6 dígitos"
                 />
               </div>
             </div>
 
             <div className="space-y-1">
-              <label className="text-xs font-bold text-gray-600">
+              <label className="text-xs font-bold text-gray-600 dark:text-slate-100">
                 Confirmar Senha
               </label>
               <div className="relative">
                 <CheckCircle2
-                  className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 dark:text-slate-400"
                   size={16}
                 />
                 <input
                   name="confirma_senha"
                   type="password"
                   required
-                  className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 outline-none focus:ring-2 focus:ring-denin"
+                  className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-gray-900 dark:text-slate-100 placeholder:text-gray-400 dark:placeholder:text-slate-500 outline-none focus:ring-2 focus:ring-denin dark:focus:ring-[#02cbfe] dark:focus:border-[#02cbfe]"
                   placeholder="Repita a senha"
                 />
               </div>
@@ -305,8 +305,8 @@ export default function CadastrarPessoa() {
             type="submit"
             // Desabilita se estiver carregando, se deu sucesso, ou se o telefone estiver pela metade
             disabled={loading || success || isTelefoneIncompleto}
-            className={`w-full py-3.5 bg-gray-800 text-white rounded-xl font-bold shadow-lg shadow-gray-200 transition-all flex items-center justify-center gap-2 
-              ${(loading || isTelefoneIncompleto) ? 'opacity-70 cursor-not-allowed' : 'hover:bg-gray-900 active:scale-[0.98]'}`}
+            className={`w-full py-3.5 bg-gray-800 dark:bg-[#02cbfe] text-white dark:text-slate-900 rounded-xl font-bold shadow-lg shadow-gray-200 dark:shadow-[#02cbfe]/10 transition-all flex items-center justify-center gap-2
+              ${(loading || isTelefoneIncompleto) ? 'opacity-70 cursor-not-allowed' : 'hover:bg-gray-900 dark:hover:bg-[#02cbfe]/90 active:scale-[0.98]'}`}
           >
             {loading ? (
               <>
