@@ -25,12 +25,12 @@ export function BookBasket({
 }: BookBasketProps) {
   return (
     <div className="space-y-6">
-      <div className="bg-gray-50 rounded-3xl p-6 min-h-[300px]">
-        <h3 className="text-sm font-bold text-gray-800 mb-4 flex items-center gap-2">
+      <div className="bg-gray-50 dark:bg-slate-800 rounded-3xl p-6 min-h-[300px]">
+        <h3 className="text-sm font-bold text-gray-800 dark:text-slate-100 mb-4 flex items-center gap-2">
           <ShoppingBag size={16} /> Cesta ({itens.length}/3)
         </h3>
         {itens.length === 0 ? (
-          <p className="text-xs text-gray-400">Nenhum livro selecionado.</p>
+          <p className="text-xs text-gray-400 dark:text-slate-400">Nenhum livro selecionado.</p>
         ) : (
           <div className="space-y-3">
             {itens.map((ex) => {
@@ -40,20 +40,20 @@ export function BookBasket({
               return (
                 <div
                   key={itemId}
-                  className="flex items-center justify-between bg-white p-3 rounded-xl shadow-sm border border-gray-100"
+                  className="flex items-center justify-between bg-white dark:bg-slate-900 p-3 rounded-xl shadow-sm border border-gray-100 dark:border-slate-700"
                 >
                   <div>
-                    <p className="text-xs font-bold text-gray-900">
+                    <p className="text-xs font-bold text-gray-900 dark:text-slate-100">
                       {ex.titulo}
                     </p>
-                    <p className="text-[10px] text-denin font-medium">
+                    <p className="text-[10px] text-denin dark:text-[#02cbfe] font-medium">
                       {typeof ex.numero_exemplar === 'number' &&
                       ex.numero_exemplar > 0
                         ? `Exemplar #${ex.numero_exemplar}`
                         : 'Exemplar disponivel'}
                     </p>
                     {typeof ex.exemplares_disponiveis === 'number' && (
-                      <p className="text-[10px] text-gray-500 font-medium">
+                      <p className="text-[10px] text-gray-500 dark:text-slate-400 font-medium">
                         {ex.exemplares_disponiveis} exemplar(es) disponivel(is)
                       </p>
                     )}
@@ -61,7 +61,7 @@ export function BookBasket({
                   <button
                     type="button"
                     onClick={() => onRemove(itemId)}
-                    className="text-red-400 hover:text-red-600"
+                    className="text-red-400 hover:text-red-600 dark:hover:text-red-300"
                   >
                     <Trash2 size={16} />
                   </button>
@@ -82,7 +82,7 @@ export function BookBasket({
               className="object-cover rounded-lg shadow-sm"
             />
           </div>
-          <p className="text-xs font-medium text-gray-600 italic">
+          <p className="text-xs font-medium text-gray-600 dark:text-slate-300 italic">
             &quot;{livroDetalhes.titulo}&quot; selecionado para adicionar.
           </p>
         </div>

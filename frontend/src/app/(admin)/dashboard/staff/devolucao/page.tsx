@@ -109,7 +109,7 @@ export default function DevolucaoPage() {
   if (loading)
     return (
       <div className="h-screen flex items-center justify-center">
-        <Loader2 className="animate-spin text-blue-600" size={40} />
+        <Loader2 className="animate-spin text-blue-600 dark:text-[#02cbfe]" size={40} />
       </div>
     );
 
@@ -134,26 +134,26 @@ export default function DevolucaoPage() {
       <div className="flex items-center gap-4">
         <Link
           href="/dashboard/staff"
-          className="p-2 hover:bg-gray-100 rounded-full transition-all"
+          className="p-2 hover:bg-gray-100 dark:hover:bg-slate-800 rounded-full transition-all"
         >
-          <ArrowLeft size={20} className="text-gray-500" />
+          <ArrowLeft size={20} className="text-gray-500 dark:text-slate-300" />
         </Link>
         <div>
-          <h1 className="text-2xl font-poppins font-bold text-gray-900 tracking-tight">
+          <h1 className="text-2xl font-poppins font-bold text-gray-900 dark:text-slate-100 tracking-tight">
             Devolução de Itens
           </h1>
-          <p className="text-sm text-gray-500 font-medium font-sans">
+          <p className="text-sm text-gray-500 dark:text-slate-400 font-medium font-sans">
             Selecione o leitor e os exemplares para devolver.
           </p>
         </div>
       </div>
 
       {/* CARD PRINCIPAL EM GRID */}
-      <div className="bg-white p-8 rounded-[2.5rem] border border-gray-200 shadow-sm grid grid-cols-1 md:grid-cols-2 gap-8 min-h-[500px]">
+      <div className="bg-white dark:bg-slate-900 p-8 rounded-[2.5rem] border border-gray-200 dark:border-slate-700 shadow-sm grid grid-cols-1 md:grid-cols-2 gap-8 min-h-[500px]">
         {/* COLUNA ESQUERDA: BUSCA (Lado do Formulário de Empréstimo) */}
-        <div className="flex flex-col justify-center space-y-8 border-b md:border-b-0 md:border-r border-gray-100 md:pr-8">
+        <div className="flex flex-col justify-center space-y-8 border-b md:border-b-0 md:border-r border-gray-100 dark:border-slate-700 md:pr-8">
           <div className="space-y-6">
-            <h2 className="text-[11px] font-poppins font-bold text-gray-400 uppercase tracking-widest flex items-center gap-2">
+            <h2 className="text-[11px] font-poppins font-bold text-gray-400 dark:text-slate-400 uppercase tracking-widest flex items-center gap-2">
               <User size={14} /> Identificação do Leitor
             </h2>
 
@@ -167,11 +167,11 @@ export default function DevolucaoPage() {
             />
 
             {usuario.id && (
-              <div className="p-6 bg-blue-50/50 rounded-[2rem] border border-blue-100 animate-in zoom-in-95">
-                <p className="text-[10px] font-black text-blue-600 uppercase tracking-widest mb-1">
+              <div className="p-6 bg-blue-50/50 dark:bg-slate-800 rounded-[2rem] border border-blue-100 dark:border-slate-700 animate-in zoom-in-95">
+                <p className="text-[10px] font-black text-blue-600 dark:text-[#02cbfe] uppercase tracking-widest mb-1">
                   Leitor ativo
                 </p>
-                <p className="text-xl font-poppins font-bold text-gray-800">
+                <p className="text-xl font-poppins font-bold text-gray-800 dark:text-slate-100">
                   {usuario.nome}
                 </p>
               </div>
@@ -181,7 +181,7 @@ export default function DevolucaoPage() {
           <button
             onClick={() => setIsConfirmOpen(true)}
             disabled={isSubmitting || selecionados.length === 0 || !usuario.id}
-            className="w-full bg-blue-600 text-white py-5 rounded-3xl font-bold shadow-xl shadow-blue-100 disabled:opacity-40 transition-all active:scale-[0.98] flex items-center justify-center gap-3 mt-auto"
+            className="w-full bg-blue-600 dark:bg-[#02cbfe] text-white dark:text-slate-900 py-5 rounded-3xl font-bold shadow-xl shadow-blue-100 dark:shadow-[#02cbfe]/10 disabled:opacity-40 transition-all active:scale-[0.98] flex items-center justify-center gap-3 mt-auto"
           >
             {isSubmitting ? (
               <Loader2 className="animate-spin" />
@@ -197,7 +197,7 @@ export default function DevolucaoPage() {
         {/* COLUNA DIREITA: SELEÇÃO (Lado da Cesta de Empréstimo) */}
         <div className="space-y-6 md:pl-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-[11px] font-poppins font-bold text-gray-400 uppercase tracking-widest flex items-center gap-2">
+            <h2 className="text-[11px] font-poppins font-bold text-gray-400 dark:text-slate-400 uppercase tracking-widest flex items-center gap-2">
               <BookOpen size={14} /> Itens emprestados
             </h2>
           </div>
@@ -205,8 +205,8 @@ export default function DevolucaoPage() {
           <div className="flex-1 flex flex-col space-y-3">
             {loadingLivros ? (
               <div className="flex-1 flex flex-col items-center justify-center gap-2 py-20">
-                <Loader2 className="animate-spin text-blue-600" size={32} />
-                <p className="text-xs text-gray-400 font-medium">
+                <Loader2 className="animate-spin text-blue-600 dark:text-[#02cbfe]" size={32} />
+                <p className="text-xs text-gray-400 dark:text-slate-400 font-medium">
                   Buscando pendências...
                 </p>
               </div>
@@ -218,15 +218,15 @@ export default function DevolucaoPage() {
                     onClick={() => toggleSelecao(emp.id_emprestimo)}
                     className={`flex items-center gap-4 p-5 rounded-3xl cursor-pointer border transition-all ${
                       selecionados.includes(emp.id_emprestimo)
-                        ? 'border-blue-600 bg-blue-50 ring-1 ring-blue-600'
-                        : 'border-gray-100 bg-gray-50/50 hover:border-gray-300 hover:bg-white'
+                        ? 'border-blue-600 dark:border-[#02cbfe] bg-blue-50 dark:bg-[#02cbfe]/10 ring-1 ring-blue-600 dark:ring-[#02cbfe]'
+                        : 'border-gray-100 dark:border-slate-700 bg-gray-50/50 dark:bg-slate-800/60 hover:border-gray-300 dark:hover:border-slate-500 hover:bg-white dark:hover:bg-slate-800'
                     }`}
                   >
                     <div
                       className={`w-6 h-6 rounded-lg flex items-center justify-center border-2 transition-all ${
                         selecionados.includes(emp.id_emprestimo)
-                          ? 'bg-blue-600 border-blue-600'
-                          : 'border-gray-200'
+                          ? 'bg-blue-600 dark:bg-[#02cbfe] border-blue-600 dark:border-[#02cbfe]'
+                          : 'border-gray-200 dark:border-slate-500'
                       }`}
                     >
                       {selecionados.includes(emp.id_emprestimo) && (
@@ -234,11 +234,11 @@ export default function DevolucaoPage() {
                       )}
                     </div>
                     <div className="flex-1">
-                      <p className="font-poppins font-bold text-[13px] text-gray-800 leading-tight">
+                      <p className="font-poppins font-bold text-[13px] text-gray-800 dark:text-slate-100 leading-tight">
                         {emp.titulo}
                       </p>
                       <p
-                        className={`text-[10px] font-bold mt-1 uppercase ${emp.cor === 'red' ? 'text-red-500' : 'text-blue-500'}`}
+                        className={`text-[10px] font-bold mt-1 uppercase ${emp.cor === 'red' ? 'text-red-500 dark:text-red-400' : 'text-blue-500 dark:text-[#02cbfe]'}`}
                       >
                         Vencimento:{' '}
                         {new Date(emp.data_prevista).toLocaleDateString()}
@@ -248,9 +248,9 @@ export default function DevolucaoPage() {
                 ))}
               </div>
             ) : (
-              <div className="flex-1 flex flex-col items-center justify-center text-center p-12 border-2 border-dashed border-gray-100 rounded-[2.5rem] bg-gray-50/20">
-                <AlertCircle size={48} className="text-gray-200 mb-4" />
-                <p className="text-gray-400 text-sm font-poppins font-semibold">
+              <div className="flex-1 flex flex-col items-center justify-center text-center p-12 border-2 border-dashed border-gray-100 dark:border-slate-700 rounded-[2.5rem] bg-gray-50/20 dark:bg-slate-800/30">
+                <AlertCircle size={48} className="text-gray-200 dark:text-slate-600 mb-4" />
+                <p className="text-gray-400 dark:text-slate-400 text-sm font-poppins font-semibold">
                   {usuario.id
                     ? 'Nenhum livro pendente!'
                     : 'Aguardando seleção do leitor'}

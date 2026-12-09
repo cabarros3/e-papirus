@@ -61,15 +61,15 @@ export function BookSelectionForm({
     <div className="space-y-4">
       {/* Seleção de Livro */}
       <div className="space-y-1">
-        <label className="text-xs font-bold text-gray-600">Livro</label>
+        <label className="text-xs font-bold text-gray-600 dark:text-slate-300">Livro</label>
         <select
           value={livroId}
           onChange={(e) => handleLivroChange(e.target.value)}
-          className="w-full p-3 rounded-xl border border-gray-200 bg-white outline-none focus:ring-2 focus:ring-denin transition-all text-sm"
+          className="w-full p-3 rounded-xl border border-gray-200 dark:border-slate-600 bg-white dark:bg-slate-800 text-gray-900 dark:text-slate-100 outline-none focus:ring-2 focus:ring-denin dark:focus:ring-[#02cbfe] transition-all text-sm"
         >
-          <option value="">Selecione o Livro...</option>
+          <option value="" className="dark:bg-slate-800">Selecione o Livro...</option>
           {livrosComExemplares.map((l) => (
-            <option key={l.id_livro} value={l.id_livro}>
+            <option key={l.id_livro} value={l.id_livro} className="dark:bg-slate-800">
               {l.titulo}
             </option>
           ))}
@@ -79,18 +79,18 @@ export function BookSelectionForm({
       {/* Exemplar e Botão - CORRIGIDO */}
       <div className="flex flex-wrap sm:flex-nowrap gap-2 items-end">
         <div className="flex-1 min-w-[200px] space-y-1">
-          <label className="text-[10px] font-bold text-gray-400 uppercase">
+          <label className="text-[10px] font-bold text-gray-400 dark:text-slate-400 uppercase">
             Exemplar
           </label>
           <select
             value={exemplarId}
             onChange={(e) => setExemplarId(e.target.value)}
             disabled={!livroId}
-            className="w-full p-3 rounded-xl border border-gray-200 bg-white outline-none disabled:bg-gray-50 focus:ring-2 focus:ring-denin transition-all text-sm"
+            className="w-full p-3 rounded-xl border border-gray-200 dark:border-slate-600 bg-white dark:bg-slate-800 text-gray-900 dark:text-slate-100 outline-none disabled:bg-gray-50 dark:disabled:bg-slate-700 focus:ring-2 focus:ring-denin dark:focus:ring-[#02cbfe] transition-all text-sm"
           >
-            <option value="">Selecione o exemplar...</option>
+            <option value="" className="dark:bg-slate-800">Selecione o exemplar...</option>
             {exemplaresDisp.map((ex) => (
-              <option key={ex.id_exemplar} value={ex.id_exemplar}>
+              <option key={ex.id_exemplar} value={ex.id_exemplar} className="dark:bg-slate-800">
                 #{ex.numero_exemplar} - {ex.localizacao}
               </option>
             ))}
@@ -108,7 +108,7 @@ export function BookSelectionForm({
             if (ex && detalhes) onAdicionar(ex, detalhes);
           }}
           disabled={!podeAdicionar || !exemplarId}
-          className="w-full sm:w-14 h-[46px] bg-denin text-white rounded-xl disabled:opacity-30 hover:bg-blue-800 transition-all flex items-center justify-center shrink-0 shadow-lg shadow-denin/10 active:scale-95"
+          className="w-full sm:w-14 h-[46px] bg-denin dark:bg-[#02cbfe] text-white dark:text-slate-900 rounded-xl disabled:opacity-30 hover:bg-blue-800 dark:hover:bg-[#02cbfe]/90 transition-all flex items-center justify-center shrink-0 shadow-lg shadow-denin/10 active:scale-95"
           title="Adicionar à cesta"
         >
           
@@ -118,20 +118,20 @@ export function BookSelectionForm({
       </div>
 
       {/* Datas */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 border-t border-gray-100 pt-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 border-t border-gray-100 dark:border-slate-700 pt-4">
         <div className="space-y-1">
-          <label className="text-[10px] font-bold text-gray-400 uppercase">
+          <label className="text-[10px] font-bold text-gray-400 dark:text-slate-400 uppercase">
             Empréstimo
           </label>
           <input
             type="date"
             value={datas.emprestimo}
             readOnly
-            className="w-full p-3 rounded-xl border border-gray-200 bg-gray-50 text-xs text-gray-500"
+            className="w-full p-3 rounded-xl border border-gray-200 dark:border-slate-700 bg-gray-50 dark:bg-slate-800 text-xs text-gray-500 dark:text-slate-400"
           />
         </div>
         <div className="space-y-1">
-          <label className="text-[10px] font-bold text-gray-400 uppercase">
+          <label className="text-[10px] font-bold text-gray-400 dark:text-slate-400 uppercase">
             Devolução
           </label>
           <input
@@ -140,7 +140,7 @@ export function BookSelectionForm({
             onChange={(e) =>
               onDatasChange({ ...datas, prevista: e.target.value })
             }
-            className="w-full p-3 rounded-xl border border-gray-200 text-xs outline-none focus:ring-2 focus:ring-denin bg-white"
+            className="w-full p-3 rounded-xl border border-gray-200 dark:border-slate-600 text-xs text-gray-900 dark:text-slate-100 outline-none focus:ring-2 focus:ring-denin dark:focus:ring-[#02cbfe] bg-white dark:bg-slate-800"
           />
         </div>
       </div>

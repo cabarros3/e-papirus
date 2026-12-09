@@ -177,7 +177,7 @@ export default function ReservaPage() {
   if (loading)
     return (
       <div className="h-screen flex items-center justify-center">
-        <Loader2 className="animate-spin text-blue-600" size={40} />
+        <Loader2 className="animate-spin text-blue-600 dark:text-[#02cbfe]" size={40} />
       </div>
     );
 
@@ -194,29 +194,29 @@ export default function ReservaPage() {
       <div className="flex items-center gap-4">
         <Link
           href="/dashboard/staff"
-          className="p-2 hover:bg-gray-100 rounded-full transition-all"
+          className="p-2 hover:bg-gray-100 dark:hover:bg-slate-800 rounded-full transition-all"
         >
-          <ArrowLeft size={20} className="text-gray-500" />
+          <ArrowLeft size={20} className="text-gray-500 dark:text-slate-300" />
         </Link>
         <div>
-          <h1 className="text-2xl font-poppins font-bold text-gray-900 tracking-tight">
+          <h1 className="text-2xl font-poppins font-bold text-gray-900 dark:text-slate-100 tracking-tight">
             Reserva de Itens
           </h1>
-          <p className="text-sm text-gray-500 font-medium font-sans">
+          <p className="text-sm text-gray-500 dark:text-slate-400 font-medium font-sans">
             Reserve obras que estão indisponíveis no momento.
           </p>
         </div>
       </div>
 
       {/* CARD PRINCIPAL EM GRID */}
-      <div className="bg-white p-8 rounded-[2.5rem] border border-gray-200 shadow-sm grid grid-cols-1 md:grid-cols-2 gap-10">
+      <div className="bg-white dark:bg-slate-900 p-8 rounded-[2.5rem] border border-gray-200 dark:border-slate-700 shadow-sm grid grid-cols-1 md:grid-cols-2 gap-10">
         {/* COLUNA ESQUERDA: FORMULÁRIO */}
         <form
           onSubmit={handleFinalizarReservas}
           className="flex flex-col space-y-6 md:pr-4"
         >
           <div className="space-y-6">
-            <h2 className="text-[11px] font-poppins font-bold text-gray-400 uppercase tracking-widest flex items-center gap-2">
+            <h2 className="text-[11px] font-poppins font-bold text-gray-400 dark:text-slate-400 uppercase tracking-widest flex items-center gap-2">
               <CalendarCheck size={14} /> Dados da Reserva
             </h2>
 
@@ -234,12 +234,12 @@ export default function ReservaPage() {
             />
 
             <div className="space-y-2">
-              <label className="text-xs font-poppins font-bold text-gray-500 ml-1 uppercase tracking-tighter">
+              <label className="text-xs font-poppins font-bold text-gray-500 dark:text-slate-400 ml-1 uppercase tracking-tighter">
                 Buscar Obra
               </label>
               <div className="relative">
                 <select
-                  className="w-full h-14 px-4 rounded-2xl border border-gray-200 bg-gray-50 focus:bg-white focus:ring-2 focus:ring-blue-600 outline-none transition-all appearance-none text-sm font-medium"
+                  className="w-full h-14 px-4 rounded-2xl border border-gray-200 dark:border-slate-300 bg-gray-50 dark:bg-slate-800 text-gray-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-700 focus:ring-2 focus:ring-blue-600 dark:focus:ring-[#02cbfe] outline-none transition-all appearance-none text-sm font-medium"
                   onChange={(e) => {
                     const id = e.target.value;
                     setSelecionado({ ...selecionado, livroId: id });
@@ -250,20 +250,20 @@ export default function ReservaPage() {
                   }}
                   value={selecionado.livroId}
                 >
-                  <option value="">Selecione uma obra...</option>
+                  <option value="" className="dark:bg-slate-800">Selecione uma obra...</option>
                   {livros.map((livro) => (
-                    <option key={livro.id_livro} value={livro.id_livro}>
+                    <option key={livro.id_livro} value={livro.id_livro} className="dark:bg-slate-800">
                       {livro.titulo}
                     </option>
                   ))}
                 </select>
-                <ChevronDown className="absolute right-4 top-5 w-4 h-4 text-gray-400 pointer-events-none" />
+                <ChevronDown className="absolute right-4 top-5 w-4 h-4 text-gray-400 dark:text-slate-400 pointer-events-none" />
               </div>
 
               <button
                 type="button"
                 onClick={handleAdicionarReserva}
-                className="w-full py-3 text-blue-600 font-poppins font-bold text-xs uppercase tracking-widest hover:bg-blue-50 rounded-xl transition-colors mt-2"
+                className="w-full py-3 text-blue-600 dark:text-[#02cbfe] font-poppins font-bold text-xs uppercase tracking-widest hover:bg-blue-50 dark:hover:bg-[#02cbfe]/10 rounded-xl transition-colors mt-2"
               >
                 + Adicionar à cesta
               </button>
@@ -275,7 +275,7 @@ export default function ReservaPage() {
             disabled={
               isSubmitting || cesta.length === 0 || !selecionado.usuarioId
             }
-            className="w-full mt-auto bg-blue-600 text-white h-14 rounded-[2rem] font-bold shadow-xl shadow-blue-100 disabled:opacity-40 transition-all active:scale-[0.98]"
+            className="w-full mt-auto bg-blue-600 dark:bg-[#02cbfe] text-white dark:text-slate-900 h-14 rounded-[2rem] font-bold shadow-xl shadow-blue-100 dark:shadow-[#02cbfe]/10 disabled:opacity-40 transition-all active:scale-[0.98]"
           >
             {isSubmitting ? (
               <Loader2 className="animate-spin mx-auto" />

@@ -107,8 +107,8 @@ export default function EmprestimoPage() {
 
   if (loading)
     return (
-      <div className="h-screen flex items-center justify-center">
-        <Loader2 className="animate-spin text-denin" size={40} />
+      <div className="h-screen flex items-center justify-center text-gray-700 dark:text-slate-100">
+      <Loader2 className="animate-spin text-denin dark:text-[#02cbfe]" size={40} />
       </div>
     );
 
@@ -124,16 +124,16 @@ export default function EmprestimoPage() {
       <div className="flex items-center gap-4">
         <Link
           href="/dashboard/staff"
-          className="p-2 hover:bg-gray-100 rounded-full transition-all"
+          className="p-2 hover:bg-gray-100 dark:hover:bg-slate-800 rounded-full transition-all"
         >
-          <ArrowLeft size={20} className="text-gray-500" />
+          <ArrowLeft size={20} className="text-gray-500 dark:text-slate-300" />
         </Link>
-        <h1 className="text-2xl font-bold text-gray-900">
+        <h1 className="text-2xl font-bold text-gray-900 dark:text-slate-100">
           Empréstimo de itens
         </h1>
       </div>
 
-      <div className="bg-white p-8 rounded-[2.5rem] border border-gray-200 shadow-sm grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div className="bg-white dark:bg-slate-900 p-8 rounded-[2.5rem] border border-gray-200 dark:border-slate-700 shadow-sm grid grid-cols-1 md:grid-cols-2 gap-8">
         <form
           onSubmit={handleFinalizar}
           className="flex flex-col justify-center space-y-6"
@@ -157,7 +157,7 @@ export default function EmprestimoPage() {
           <button
             type="submit"
             disabled={isSubmitting || cesta.length === 0 || !usuario.id}
-            className="w-full bg-denin text-white py-5 rounded-3xl font-bold shadow-xl disabled:opacity-50 transition-all active:scale-[0.98]"
+            className="w-full bg-denin dark:bg-[#02cbfe] text-white dark:text-slate-900 py-5 rounded-3xl font-bold shadow-xl disabled:opacity-50 transition-all active:scale-[0.98]"
           >
             {isSubmitting ? (
               <Loader2 className="animate-spin mx-auto" />

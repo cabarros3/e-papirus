@@ -39,7 +39,7 @@ export function UserSearchInput({
 
   return (
     <div className="space-y-1 relative" ref={ref}>
-      <label className="text-xs font-bold text-gray-600 flex justify-between">
+      <label className="text-xs font-bold text-gray-600 dark:text-slate-300 flex justify-between">
         Usuário Selecionado
         {/* {selecionadoId && (
           <span className="text-green-600 font-black flex items-center gap-1 animate-in zoom-in">
@@ -50,7 +50,7 @@ export function UserSearchInput({
       <div className="relative">
         <Search
           size={16}
-          className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
+          className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 dark:text-slate-400"
         />
         <input
           type="text"
@@ -63,16 +63,16 @@ export function UserSearchInput({
             setAberto(true);
           }}
           onFocus={() => setAberto(true)}
-          className={`w-full pl-11 pr-4 py-3 rounded-xl border outline-none focus:ring-2 focus:ring-denin transition-all ${
+          className={`w-full pl-11 pr-4 py-3 rounded-xl border text-gray-900 dark:text-slate-100 placeholder:text-gray-400 dark:placeholder:text-slate-500 outline-none focus:ring-2 focus:ring-denin dark:focus:ring-[#02cbfe] transition-all ${
             selecionadoId
-              ? 'bg-green-50/30 border-green-200'
-              : 'bg-white border-gray-200'
+              ? 'bg-green-50/30 dark:bg-emerald-500/10 border-green-200 dark:border-emerald-500/30'
+              : 'bg-white dark:bg-slate-800 border-gray-200 dark:border-slate-600'
           }`}
         />
       </div>
 
       {aberto && busca.length > 0 && (
-        <div className="absolute z-50 w-full mt-2 bg-white rounded-2xl border border-gray-200 shadow-2xl max-h-64 overflow-y-auto overflow-x-hidden">
+        <div className="absolute z-50 w-full mt-2 bg-white dark:bg-slate-800 rounded-2xl border border-gray-200 dark:border-slate-600 shadow-2xl max-h-64 overflow-y-auto overflow-x-hidden">
           {filtrados.length > 0 ? (
             filtrados.map((u) => (
               <div
@@ -82,21 +82,21 @@ export function UserSearchInput({
                   setBusca('');
                   setAberto(false);
                 }}
-                className="p-4 hover:bg-gray-50 cursor-pointer border-b border-gray-50 last:border-0 transition-colors"
+                className="p-4 hover:bg-gray-50 dark:hover:bg-slate-700 cursor-pointer border-b border-gray-50 dark:border-slate-700 last:border-0 transition-colors"
               >
                 <div className="flex justify-between items-start mb-1">
-                  <span className="text-sm font-bold text-gray-900">
+                  <span className="text-sm font-bold text-gray-900 dark:text-slate-100">
                     {u.nome}
                   </span>
                   {u.tipo && (
-                    <span className="text-[9px] uppercase font-black px-2 py-0.5 rounded-full bg-gray-100 text-gray-500 tracking-tighter">
+                    <span className="text-[9px] uppercase font-black px-2 py-0.5 rounded-full bg-gray-100 dark:bg-slate-600 text-gray-500 dark:text-slate-200 tracking-tighter">
                       {u.tipo}
                     </span>
                   )}
                 </div>
 
                 <div className="grid grid-cols-2 gap-y-1">
-                  <div className="flex items-center gap-1.5 text-gray-500">
+                  <div className="flex items-center gap-1.5 text-gray-500 dark:text-slate-400">
                     <Hash size={10} />
                     <span className="text-[10px] font-medium">
                       Matrícula: {u.matricula}
@@ -104,7 +104,7 @@ export function UserSearchInput({
                   </div>
 
                   {u.cpf && (
-                    <div className="flex items-center gap-1.5 text-gray-500">
+                    <div className="flex items-center gap-1.5 text-gray-500 dark:text-slate-400">
                       <CreditCard size={10} />
                       <span className="text-[10px] font-medium">
                         CPF: {u.cpf}
@@ -113,7 +113,7 @@ export function UserSearchInput({
                   )}
 
                   {u.email && (
-                    <div className="flex items-center gap-1.5 text-gray-500 col-span-2">
+                    <div className="flex items-center gap-1.5 text-gray-500 dark:text-slate-400 col-span-2">
                       <Mail size={10} />
                       <span className="text-[10px] font-medium truncate">
                         {u.email}
@@ -124,7 +124,7 @@ export function UserSearchInput({
               </div>
             ))
           ) : (
-            <div className="p-4 text-xs text-gray-400 text-center italic">
+            <div className="p-4 text-xs text-gray-400 dark:text-slate-400 text-center italic">
               Nenhum usuário encontrado para &quot;{busca}&quot;
             </div>
           )}
