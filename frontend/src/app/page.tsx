@@ -76,12 +76,12 @@ export default function Home() {
           />
 
           <div className="space-y-6">
-            <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight text-gray-900 dark:text-white transition-colors">
+            <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight text-gray-900 dark:text-slate-100 transition-colors">
               <Link href='/'>
-                <span className="text-denin dark:text-vivid-sky">e</span>-Papirus
+                <span className="text-denin dark:text-[#02cbfe]">e</span>-Papirus
               </Link>
             </h1>
-            <p className="md:text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto leading-relaxed transition-colors">
+            <p className="md:text-xl text-gray-600 dark:text-slate-300 max-w-3xl mx-auto leading-relaxed transition-colors">
               Explore milhares de livros, artigos e conteúdos acadêmicos em um
               só lugar.
             </p>
@@ -102,8 +102,8 @@ export default function Home() {
         <div className="flex flex-col gap-20 pb-24 px-4 md:px-8 lg:px-16">
           {loading ? (
             <div className="flex flex-col items-center justify-center py-20 gap-6 opacity-40">
-              <div className="w-12 h-12 border-4 border-denin dark:border-vivid-sky border-t-transparent rounded-full animate-spin" />
-              <p className="text-xl font-semibold text-denin dark:text-vivid-sky">
+              <div className="w-12 h-12 border-4 border-denin dark:border-[#02cbfe] border-t-transparent rounded-full animate-spin" />
+              <p className="text-xl font-semibold text-denin dark:text-[#02cbfe]">
                 Organizando estante...
               </p>
             </div>

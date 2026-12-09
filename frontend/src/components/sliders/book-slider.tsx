@@ -21,8 +21,8 @@ export function BookSlider({ livros, titulo, subtitulo }: BookSliderProps) {
   if (!livros || livros.length === 0) {
     return (
       <section className="flex flex-col justify-center items-center py-10 gap-2 opacity-50">
-        <h3 className="text-lg text-denin dark:text-vivid-sky font-bold transition-colors">{titulo}</h3>
-        <span className="text-gray-400 dark:text-gray-500">
+        <h3 className="text-lg text-denin dark:text-[#02cbfe] font-bold transition-colors">{titulo}</h3>
+        <span className="text-gray-400 dark:text-slate-400">
           Nenhum livro encontrado nesta categoria.
         </span>
       </section>
@@ -32,8 +32,8 @@ export function BookSlider({ livros, titulo, subtitulo }: BookSliderProps) {
   return (
     <section className="flex flex-col justify-center py-8">
       <div className="flex flex-col items-center justify-center gap-2 mb-8 text-center">
-        <h3 className="text-3xl md:text-4xl text-denin dark:text-vivid-sky font-bold transition-colors">{titulo}</h3>
-        <p className="text-gray-500 dark:text-gray-400 max-w-2xl px-4 transition-colors">{subtitulo}</p>
+        <h3 className="text-3xl md:text-4xl text-denin dark:text-[#02cbfe] font-bold transition-colors">{titulo}</h3>
+        <p className="text-gray-500 dark:text-slate-400 max-w-2xl px-4 transition-colors">{subtitulo}</p>
       </div>
 
       <Carousel

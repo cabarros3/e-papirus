@@ -44,9 +44,9 @@ export default function SearchBar({ variant = 'default' }: SearchBarProps) {
   return (
     <div className={`flex w-full items-center ${isLarge ? 'gap-4' : 'gap-3'}`}>
       {/* Container Unificado da Barra */}
-      <div className="flex flex-1 items-center bg-white dark:bg-transparent border border-gray-200 dark:border-slate-300 rounded-2xl overflow-hidden focus-within:ring-4 focus-within:ring-denin/10 dark:focus-within:ring-[#02cbfe]/20 focus-within:border-denin dark:focus-within:border-[#02cbfe] transition-all shadow-sm">
+      <div className="flex flex-1 items-center bg-white dark:bg-transparent border border-gray-200 dark:border-slate-700 rounded-2xl overflow-hidden focus-within:ring-4 focus-within:ring-denin/10 dark:focus-within:ring-[#02cbfe]/20 focus-within:border-denin dark:focus-within:border-[#02cbfe] transition-all shadow-sm">
         {/* Seletor de Categoria/Filtro */}
-        <div className="relative flex items-center shrink-0 border-r border-gray-100 dark:border-slate-500 bg-gray-50/50 dark:bg-transparent hover:bg-gray-100 dark:hover:bg-slate-700/50 transition-colors">
+        <div className="relative flex items-center shrink-0 border-r border-gray-100 dark:border-slate-700 bg-gray-50/50 dark:bg-transparent hover:bg-gray-100 dark:hover:bg-slate-700/50 transition-colors">
           <select
             value={filtro}
             onChange={(e) => setFiltro(e.target.value)}
@@ -88,7 +88,7 @@ export default function SearchBar({ variant = 'default' }: SearchBarProps) {
       {/* Botão de Busca */}
       <button
         onClick={handleSearch}
-        className={`flex items-center justify-center ${isLarge ? 'p-5' : 'p-4'} bg-white dark:bg-transparent border border-gray-200 dark:border-slate-300 rounded-2xl text-denin dark:text-slate-100 hover:bg-denin dark:hover:bg-[#02cbfe] hover:text-white dark:hover:text-slate-900 hover:border-denin dark:hover:border-[#02cbfe] transition-all group shadow-sm`}
+        className={`flex items-center justify-center ${isLarge ? 'p-5' : 'p-4'} bg-white dark:bg-transparent border border-gray-200 dark:border-slate-700 rounded-2xl text-denin dark:text-slate-100 hover:bg-denin dark:hover:bg-[#02cbfe] hover:text-white dark:hover:text-slate-900 hover:border-denin dark:hover:border-[#02cbfe] transition-all group shadow-sm`}
       >
         <Search
           size={searchIconSize}
