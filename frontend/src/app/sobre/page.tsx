@@ -61,21 +61,21 @@ export default function SobrePage() {
   ];
 
   return (
-    <div className="relative min-h-screen flex flex-col bg-white">
+    <div className="relative min-h-screen flex flex-col font-sans bg-white dark:bg-slate-950 transition-colors">
       <BackgroundShapes />
       <Header />
 
       <main className="grow flex flex-col items-center">
         {/* HERO SECTION - CONTEXTO ACADÊMICO */}
         <section className="max-w-4xl w-full px-6 pt-20 pb-16 text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-denin/10 text-denin text-sm font-bold mb-6 animate-in fade-in slide-in-from-top-4 duration-700">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-denin/10 dark:bg-[#02cbfe]/10 text-denin dark:text-[#02cbfe] text-sm font-bold mb-6 animate-in fade-in slide-in-from-top-4 duration-700">
             <GraduationCap size={18} />
             IFPE Campus Igarassu
           </div>
-          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6 tracking-tight">
-            Sobre o Projeto <span className="text-denin">e-Papirus</span>
+          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-slate-100 mb-6 tracking-tight">
+            Sobre o Projeto <span className="text-denin dark:text-[#02cbfe]">e-Papirus</span>
           </h1>
-          <p className="text-lg text-gray-600 leading-relaxed mb-8">
+          <p className="text-lg text-gray-600 dark:text-slate-300 leading-relaxed mb-8">
             Este sistema foi desenvolvido como requisito avaliativo para a
             disciplina de
             <strong> Desenvolvimento Web 1</strong>. O objetivo é aplicar
@@ -88,10 +88,10 @@ export default function SobrePage() {
         {/* SEÇÃO DESENVOLVEDORES */}
         <section className="w-full max-w-6xl px-6 py-16">
           <div className="flex items-center gap-4 mb-10">
-            <div className="p-3 bg-denin rounded-xl text-white shadow-lg shadow-denin/20">
+            <div className="p-3 bg-denin dark:bg-[#02cbfe] rounded-xl text-white dark:text-slate-900 shadow-lg shadow-denin/20 dark:shadow-[#02cbfe]/10">
               <Users size={24} />
             </div>
-            <h2 className="text-2xl font-bold text-gray-800">
+            <h2 className="text-2xl font-bold text-gray-800 dark:text-slate-100">
               Equipe de Desenvolvimento
             </h2>
           </div>
@@ -100,10 +100,10 @@ export default function SobrePage() {
             {desenvolvedores.map((dev, index) => (
               <div
                 key={index}
-                className="group bg-white p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300"
+                className="group bg-white dark:bg-slate-900 p-6 rounded-2xl border border-gray-100 dark:border-slate-700 shadow-sm hover:shadow-xl dark:hover:shadow-black/20 transition-all duration-300"
               >
                 <div className="flex items-center gap-4">
-                  <div className="relative w-16 h-16 rounded-full overflow-hidden ring-2 ring-denin/10 group-hover:ring-denin transition-all">
+                  <div className="relative w-16 h-16 rounded-full overflow-hidden ring-2 ring-denin/10 dark:ring-[#02cbfe]/20 group-hover:ring-denin dark:group-hover:ring-[#02cbfe] transition-all">
                     <img
                       src={dev.foto}
                       alt={dev.nome}
@@ -111,14 +111,14 @@ export default function SobrePage() {
                     />
                   </div>
                   <div>
-                    <h3 className="font-bold text-gray-900">{dev.nome}</h3>
-                    <p className="text-sm text-gray-500">{dev.função}</p>
+                    <h3 className="font-bold text-gray-900 dark:text-slate-100">{dev.nome}</h3>
+                    <p className="text-sm text-gray-500 dark:text-slate-400">{dev.função}</p>
                   </div>
                 </div>
                 <Link
                   href={dev.github}
                   target="_blank"
-                  className="mt-6 flex items-center justify-center gap-2 w-full py-2 rounded-lg bg-gray-50 text-gray-700 font-medium hover:bg-gray-900 hover:text-white transition-colors"
+                  className="mt-6 flex items-center justify-center gap-2 w-full py-2 rounded-lg bg-gray-50 dark:bg-slate-800 text-gray-700 dark:text-slate-200 font-medium hover:bg-gray-900 dark:hover:bg-[#02cbfe] hover:text-white dark:hover:text-slate-900 transition-colors"
                 >
                   <Github size={18} /> GitHub Profile
                 </Link>
@@ -129,7 +129,7 @@ export default function SobrePage() {
 
         {/* SEÇÃO GITHUB & PROJETO */}
         <section className="w-full max-w-6xl px-6 py-16 mb-20">
-          <div className="bg-gray-900 rounded-3xl p-8 md:p-12 overflow-hidden relative shadow-2xl">
+          <div className="bg-gray-900 dark:bg-slate-900 rounded-3xl p-8 md:p-12 overflow-hidden relative shadow-2xl border border-transparent dark:border-slate-700">
             {/* Elemento visual decorativo de fundo */}
             <div className="absolute top-0 right-0 p-10 opacity-10 text-white pointer-events-none">
               <Code2 size={200} />
@@ -137,7 +137,7 @@ export default function SobrePage() {
 
             <div className="relative z-10 flex flex-col lg:flex-row items-center gap-12">
               <div className="flex-1 text-center lg:text-left">
-                <div className="flex items-center justify-center lg:justify-start gap-3 text-denin mb-4">
+                <div className="flex items-center justify-center lg:justify-start gap-3 text-denin dark:text-[#02cbfe] mb-4">
                   <Rocket size={24} />
                   <span className="font-bold tracking-widest uppercase text-sm">
                     Open Source
@@ -155,14 +155,14 @@ export default function SobrePage() {
                   <Link
                     href="https://github.com/cabarros3/e-papirus"
                     target="_blank"
-                    className="flex items-center gap-2 px-8 py-4 bg-denin text-white rounded-full font-bold hover:bg-blue-700 transition-all shadow-lg shadow-denin/30"
+                    className="flex items-center gap-2 px-8 py-4 bg-denin dark:bg-[#02cbfe] text-white dark:text-slate-900 rounded-full font-bold hover:bg-blue-700 dark:hover:bg-[#02cbfe]/90 transition-all shadow-lg shadow-denin/30 dark:shadow-[#02cbfe]/10"
                   >
                     <Github size={20} /> Repositório do Código
                   </Link>
                   <Link
                     href="https://github.com/users/cabarros3/projects/3"
                     target="_blank"
-                    className="flex items-center gap-2 px-8 py-4 bg-white/10 text-white border border-white/20 rounded-full font-bold hover:bg-white hover:text-gray-900 transition-all"
+                    className="flex items-center gap-2 px-8 py-4 bg-white/10 text-white border border-white/20 rounded-full font-bold hover:bg-white dark:hover:bg-slate-200 hover:text-gray-900 transition-all"
                   >
                     GitHub Project <ExternalLink size={18} />
                   </Link>
@@ -172,7 +172,7 @@ export default function SobrePage() {
               <div className="flex-1 w-full max-w-md">
                 <div className="bg-white/5 border border-white/10 rounded-2xl p-6 backdrop-blur-sm">
                   <h4 className="text-white font-bold mb-4 flex items-center gap-2">
-                    <Code2 size={18} className="text-denin" /> Tech Stack
+                    <Code2 size={18} className="text-denin dark:text-[#02cbfe]" /> Tech Stack
                   </h4>
                   <div className="flex flex-wrap gap-2">
                     {[
