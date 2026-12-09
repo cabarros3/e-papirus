@@ -59,9 +59,12 @@ export default function MinhasReservasPage() {
 
   const getStatusBadge = (status: Reserva['status']) => {
     const styles = {
-      ativa: 'bg-blue-50 text-blue-600 border-blue-100',
-      concluida: 'bg-green-50 text-green-600 border-green-100',
-      cancelada: 'bg-red-50 text-red-600 border-red-100',
+      ativa:
+        'bg-blue-50 text-blue-600 border-blue-100 dark:bg-blue-500/10 dark:text-blue-300 dark:border-blue-500/20',
+      concluida:
+        'bg-green-50 text-green-600 border-green-100 dark:bg-green-500/10 dark:text-green-300 dark:border-green-500/20',
+      cancelada:
+        'bg-red-50 text-red-600 border-red-100 dark:bg-red-500/10 dark:text-red-300 dark:border-red-500/20',
     };
 
     const labels = {
@@ -82,8 +85,8 @@ export default function MinhasReservasPage() {
   if (loading) {
     return (
       <div className="h-screen flex flex-col items-center justify-center space-y-4">
-        <Loader2 className="animate-spin text-denin" size={40} />
-        <p className="text-gray-400 text-[10px] font-black uppercase tracking-widest">
+        <Loader2 className="animate-spin text-denin dark:text-[#02cbfe]" size={40} />
+        <p className="text-gray-400 dark:text-slate-400 text-[10px] font-black uppercase tracking-widest">
           Sincronizando suas reservas...
         </p>
       </div>
@@ -94,24 +97,24 @@ export default function MinhasReservasPage() {
     /* Ajustes: px-8 e py-10 para o espaçamento de topo e laterais de 32px+ */
     <div className="w-full px-8 py-10 space-y-8 animate-in fade-in duration-500 max-w-[1600px] mx-auto pb-12">
       <div>
-        <h1 className="text-4xl font-black text-gray-900 tracking-tight">
+        <h1 className="text-4xl font-black text-gray-900 dark:text-slate-100 tracking-tight">
           Minhas Reservas
         </h1>
-        <p className="text-sm text-gray-500 font-medium">
+        <p className="text-sm text-gray-500 dark:text-slate-400 font-medium">
           Acompanhe o status dos seus pedidos e prazos de retirada.
         </p>
       </div>
 
       {/* BOX DE INFORMAÇÕES PADRONIZADO */}
-      <div className="bg-denin/5 p-6 rounded-[2.5rem] border border-denin/10 flex gap-6 items-start">
-        <div className="bg-denin/10 p-3 rounded-lg">
-          <AlertCircle className="text-denin shrink-0" size={24} />
+      <div className="bg-denin/5 dark:bg-[#02cbfe]/5 p-6 rounded-[2.5rem] border border-denin/10 dark:border-[#02cbfe]/20 flex gap-6 items-start">
+        <div className="bg-denin/10 dark:bg-[#02cbfe]/10 p-3 rounded-lg">
+          <AlertCircle className="text-denin dark:text-[#02cbfe] shrink-0" size={24} />
         </div>
         <div className="space-y-3">
-          <h4 className="text-xs font-black text-denin uppercase tracking-widest">
+          <h4 className="text-xs font-black text-denin dark:text-[#02cbfe] uppercase tracking-widest">
             Informações Importantes
           </h4>
-          <ul className="text-xs text-denin/70 font-medium space-y-2 list-disc ml-4 leading-relaxed">
+          <ul className="text-xs text-denin/70 dark:text-slate-300 font-medium space-y-2 list-disc ml-4 leading-relaxed">
             <li>
               As reservas são válidas por{' '}
               <span className="font-bold">3 dias úteis (Alunos)</span> ou{' '}
@@ -131,15 +134,15 @@ export default function MinhasReservasPage() {
       </div>
 
       {reservas.length === 0 ? (
-        <div className="bg-white rounded-[2.5rem] p-20 border-2 border-dashed border-gray-100 flex flex-col items-center text-center space-y-6">
-          <div className="w-20 h-20 bg-gray-50 rounded-3xl flex items-center justify-center text-gray-300">
+        <div className="bg-white dark:bg-slate-900 rounded-[2.5rem] p-20 border-2 border-dashed border-gray-100 dark:border-slate-700 flex flex-col items-center text-center space-y-6">
+          <div className="w-20 h-20 bg-gray-50 dark:bg-slate-800 rounded-3xl flex items-center justify-center text-gray-300 dark:text-slate-600">
             <BookIcon size={40} />
           </div>
           <div className="max-w-xs">
-            <h3 className="font-bold text-gray-900 text-lg">
+            <h3 className="font-bold text-gray-900 dark:text-slate-100 text-lg">
               Nenhuma reserva encontrada
             </h3>
-            <p className="text-sm text-gray-400 font-medium mt-2">
+            <p className="text-sm text-gray-400 dark:text-slate-400 font-medium mt-2">
               Você ainda não possui solicitações ativas. Explore o acervo para
               reservar um livro!
             </p>
@@ -150,21 +153,21 @@ export default function MinhasReservasPage() {
           {reservas.map((reserva) => (
             <div
               key={reserva.id_reserva}
-              className="bg-white p-8 rounded-[2.5rem] border border-gray-100 shadow-sm hover:shadow-xl hover:shadow-denin/5 transition-all flex flex-col md:flex-row md:items-center justify-between gap-8 group"
+              className="bg-white dark:bg-slate-900 p-8 rounded-[2.5rem] border border-gray-100 dark:border-slate-700 shadow-sm hover:shadow-xl hover:shadow-denin/5 dark:hover:shadow-black/20 transition-all flex flex-col md:flex-row md:items-center justify-between gap-8 group"
             >
               <div className="flex items-center gap-6">
-                <div className="w-16 h-16 bg-denin/5 rounded-[1.5rem] flex items-center justify-center text-denin shrink-0 group-hover:bg-denin group-hover:text-white transition-all duration-300">
+                <div className="w-16 h-16 bg-denin/5 dark:bg-[#02cbfe]/10 rounded-[1.5rem] flex items-center justify-center text-denin dark:text-[#02cbfe] shrink-0 group-hover:bg-denin dark:group-hover:bg-[#02cbfe] group-hover:text-white dark:group-hover:text-slate-900 transition-all duration-300">
                   <BookIcon size={28} />
                 </div>
                 <div>
-                  <h3 className="font-black text-gray-900 text-xl tracking-tight leading-tight group-hover:text-denin transition-colors">
+                  <h3 className="font-black text-gray-900 dark:text-slate-100 text-xl tracking-tight leading-tight group-hover:text-denin dark:group-hover:text-[#02cbfe] transition-colors">
                     {reserva.titulo || 'Título não carregado'}
                   </h3>
                   <div className="flex flex-wrap items-center gap-x-6 gap-y-2 mt-3">
-                    <div className="flex items-center gap-2 text-[11px] font-bold text-gray-400 uppercase tracking-wider">
-                      <Calendar size={14} className="text-denin/40" />
+                    <div className="flex items-center gap-2 text-[11px] font-bold text-gray-400 dark:text-slate-400 uppercase tracking-wider">
+                      <Calendar size={14} className="text-denin/40 dark:text-[#02cbfe]/60" />
                       Reservado:{' '}
-                      <span className="text-gray-600">
+                      <span className="text-gray-600 dark:text-slate-300">
                         {format(new Date(reserva.data_reserva), 'dd/MM/yyyy', {
                           locale: ptBR,
                         })}
@@ -185,14 +188,14 @@ export default function MinhasReservasPage() {
                 </div>
               </div>
 
-              <div className="flex items-center justify-between md:justify-end gap-6 border-t md:border-t-0 pt-6 md:pt-0">
+              <div className="flex items-center justify-between md:justify-end gap-6 border-t border-gray-100 dark:border-slate-700 md:border-t-0 pt-6 md:pt-0">
                 {getStatusBadge(reserva.status)}
 
                 {reserva.status === 'ativa' && (
                   <button
                     onClick={() => handleCancelar(reserva.id_reserva)}
                     disabled={isCancelling === reserva.id_reserva}
-                    className="w-12 h-12 flex items-center justify-center text-gray-500 hover:bg-gray-100 hover:text-red-500 rounded-2xl transition-all disabled:opacity-50"
+                    className="w-12 h-12 flex items-center justify-center text-gray-500 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-slate-800 hover:text-red-500 rounded-2xl transition-all disabled:opacity-50"
                     title="Cancelar Reserva"
                   >
                     {isCancelling === reserva.id_reserva ? (

@@ -118,26 +118,26 @@ export default function MeusEmprestimos() {
       <div className="flex items-center gap-4 mb-4">
         <Link
           href="/dashboard/user"
-          className="p-2 hover:bg-gray-100 rounded-full transition-all"
+          className="p-2 hover:bg-gray-100 dark:hover:bg-slate-800 rounded-full transition-all"
         >
-          <ArrowLeft size={20} className="text-gray-500" />
+          <ArrowLeft size={20} className="text-gray-500 dark:text-slate-300" />
         </Link>
         <div>
-          <h1 className="text-4xl font-bold text-gray-900 tracking-tight">
+          <h1 className="text-4xl font-bold text-gray-900 dark:text-slate-100 tracking-tight">
             Meus Empréstimos
           </h1>
-          <p className="text-sm text-gray-500 font-medium">
+          <p className="text-sm text-gray-500 dark:text-slate-400 font-medium">
             Gerencie suas leituras atuais e prazos de devolução.
           </p>
         </div>
       </div>
 
       {/* Tabela de Resultados */}
-      <div className="bg-white rounded-[2.5rem] border border-gray-200 shadow-sm overflow-hidden">
+      <div className="bg-white dark:bg-slate-900 rounded-[2.5rem] border border-gray-200 dark:border-slate-700 shadow-sm overflow-hidden">
         {loading ? (
           <div className="flex flex-col items-center justify-center py-32 gap-4">
-            <Loader2 className="animate-spin text-denin" size={40} />
-            <p className="text-gray-400 font-black uppercase text-[10px] tracking-[0.2em]">
+            <Loader2 className="animate-spin text-denin dark:text-[#02cbfe]" size={40} />
+            <p className="text-gray-400 dark:text-slate-400 font-black uppercase text-[10px] tracking-[0.2em]">
               Sincronizando sua estante...
             </p>
           </div>
@@ -145,22 +145,22 @@ export default function MeusEmprestimos() {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-gray-50/50 border-b border-gray-100">
-                  <th className="px-8 py-6 text-[10px] font-black text-gray-400 uppercase tracking-widest">
+                <tr className="bg-gray-50/50 dark:bg-slate-800/70 border-b border-gray-100 dark:border-slate-700">
+                  <th className="px-8 py-6 text-[10px] font-black text-gray-400 dark:text-slate-400 uppercase tracking-widest">
                     Livro
                   </th>
-                  <th className="px-8 py-6 text-[10px] font-black text-gray-400 uppercase tracking-widest text-center">
+                  <th className="px-8 py-6 text-[10px] font-black text-gray-400 dark:text-slate-400 uppercase tracking-widest text-center">
                     Datas de Prazo
                   </th>
-                  <th className="px-8 py-6 text-[10px] font-black text-gray-400 uppercase tracking-widest text-center">
+                  <th className="px-8 py-6 text-[10px] font-black text-gray-400 dark:text-slate-400 uppercase tracking-widest text-center">
                     Status
                   </th>
-                  <th className="px-8 py-6 text-[10px] font-black text-gray-400 uppercase tracking-widest text-right">
+                  <th className="px-8 py-6 text-[10px] font-black text-gray-400 dark:text-slate-400 uppercase tracking-widest text-right">
                     Ações
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-100">
+              <tbody className="divide-y divide-gray-100 dark:divide-slate-700">
                 {emprestimos.length > 0 ? (
                   emprestimos.map((emp) => {
                     const diasRestantes = calcularPrazoRestante(
@@ -171,19 +171,19 @@ export default function MeusEmprestimos() {
                     return (
                       <tr
                         key={emp.id_emprestimo}
-                        className="hover:bg-gray-50/30 transition-colors group"
+                        className="hover:bg-gray-50/30 dark:hover:bg-slate-800/50 transition-colors group"
                       >
                         <td className="px-8 py-8">
                           <div className="flex items-center gap-4">
-                            <div className="bg-orange-50 p-3 rounded-2xl text-orange-600 shrink-0">
+                            <div className="bg-orange-50 dark:bg-orange-500/10 p-3 rounded-2xl text-orange-600 dark:text-orange-300 shrink-0">
                               <Book size={20} />
                             </div>
                             <div className="space-y-1">
-                              <p className="text-sm font-bold text-gray-800 line-clamp-1">
+                              <p className="text-sm font-bold text-gray-800 dark:text-slate-100 line-clamp-1">
                                 {emp.titulo}
                               </p>
                               {/* CORREÇÃO: Usando numero_exemplar com fallback para id_exemplar */}
-                              <p className="text-[10px] font-bold text-gray-400 uppercase tracking-tight">
+                              <p className="text-[10px] font-bold text-gray-400 dark:text-slate-400 uppercase tracking-tight">
                                 Exemplar: {emp.numero_exemplar ?? emp.id_exemplar}
                               </p>
                             </div>
@@ -192,7 +192,7 @@ export default function MeusEmprestimos() {
 
                         <td className="px-8 py-8">
                           <div className="flex flex-col items-center justify-center gap-2">
-                            <div className="flex items-center gap-2 text-[11px] text-gray-400 font-semibold">
+                            <div className="flex items-center gap-2 text-[11px] text-gray-400 dark:text-slate-400 font-semibold">
                               <Calendar size={13} className="opacity-70" />
                               <span>
                                 Retirada: {formatarData(emp.data_emprestimo)}
@@ -201,8 +201,8 @@ export default function MeusEmprestimos() {
                             <div
                               className={`flex items-center gap-2 text-xs font-black px-3 py-1 rounded-lg ${
                                 emp.cor === 'red'
-                                  ? 'text-red-600 bg-red-50'
-                                  : 'text-denin bg-blue-50'
+                                  ? 'text-red-600 bg-red-50 dark:text-red-300 dark:bg-red-500/10'
+                                  : 'text-denin bg-blue-50 dark:text-[#02cbfe] dark:bg-[#02cbfe]/10'
                               }`}
                             >
                               <Clock size={13} />
@@ -216,9 +216,9 @@ export default function MeusEmprestimos() {
                         <td className="px-8 py-8 text-center">
                           <span
                             className={`inline-flex items-center px-4 py-2 rounded-full text-[10px] font-black uppercase tracking-widest
-                              ${emp.cor === 'green' ? 'bg-green-100 text-green-700' : ''}
-                              ${emp.cor === 'red' ? 'bg-red-100 text-red-700' : ''}
-                              ${emp.cor === 'blue' ? 'bg-blue-100 text-blue-700' : ''}
+                              ${emp.cor === 'green' ? 'bg-green-100 text-green-700 dark:bg-green-500/10 dark:text-green-300' : ''}
+                              ${emp.cor === 'red' ? 'bg-red-100 text-red-700 dark:bg-red-500/10 dark:text-red-300' : ''}
+                              ${emp.cor === 'blue' ? 'bg-blue-100 text-blue-700 dark:bg-blue-500/10 dark:text-blue-300' : ''}
                             `}
                           >
                             {emp.situacao}
@@ -231,20 +231,20 @@ export default function MeusEmprestimos() {
                               {emp.cor !== 'red' && podeRenovar ? (
                                 <button
                                   onClick={() => prepararRenovacao(emp)}
-                                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-[11px] font-black transition-all bg-denin text-white hover:bg-opacity-90 active:scale-95 shadow-lg shadow-blue-100"
+                                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-[11px] font-black transition-all bg-denin dark:bg-[#02cbfe] text-white dark:text-slate-900 hover:bg-opacity-90 active:scale-95 shadow-lg shadow-blue-100 dark:shadow-[#02cbfe]/10"
                                 >
                                   <RefreshCw size={14} />
                                   RENOVAR LEITURA
                                 </button>
                               ) : (
-                                <span className="text-[10px] font-black text-gray-400 uppercase tracking-widest bg-gray-50 px-4 py-2 rounded-lg inline-flex items-center gap-2">
+                                <span className="text-[10px] font-black text-gray-400 dark:text-slate-400 uppercase tracking-widest bg-gray-50 dark:bg-slate-800 px-4 py-2 rounded-lg inline-flex items-center gap-2">
                                   {emp.cor === 'red' ? (
                                     <>
                                       <AlertCircle
                                         size={14}
-                                        className="text-red-500"
+                                        className="text-red-500 dark:text-red-400"
                                       />
-                                      <span className="text-red-600">
+                                      <span className="text-red-600 dark:text-red-300">
                                         Renovação Bloqueada
                                       </span>
                                     </>
@@ -259,10 +259,10 @@ export default function MeusEmprestimos() {
                             </>
                           ) : (
                             <div className="flex flex-col items-end">
-                              <span className="text-[10px] font-black text-green-600 uppercase tracking-widest flex items-center gap-1">
+                              <span className="text-[10px] font-black text-green-600 dark:text-green-300 uppercase tracking-widest flex items-center gap-1">
                                 Devolvido
                               </span>
-                              <span className="text-[10px] font-bold text-gray-400 italic">
+                              <span className="text-[10px] font-bold text-gray-400 dark:text-slate-400 italic">
                                 {formatarData(emp.data_devolucao)}
                               </span>
                             </div>
@@ -275,20 +275,20 @@ export default function MeusEmprestimos() {
                   <tr>
                     <td colSpan={4} className="px-8 py-32 text-center">
                       <div className="flex flex-col items-center gap-4">
-                        <div className="bg-gray-50 p-6 rounded-full">
-                          <AlertCircle size={40} className="text-gray-200" />
+                        <div className="bg-gray-50 dark:bg-slate-800 p-6 rounded-full">
+                          <AlertCircle size={40} className="text-gray-200 dark:text-slate-600" />
                         </div>
                         <div className="space-y-1">
-                          <p className="text-gray-500 font-black uppercase text-xs tracking-[0.2em]">
+                          <p className="text-gray-500 dark:text-slate-300 font-black uppercase text-xs tracking-[0.2em]">
                             Nenhum registro encontrado
                           </p>
-                          <p className="text-gray-400 text-sm">
+                          <p className="text-gray-400 dark:text-slate-400 text-sm">
                             Sua estante de empréstimos está vazia no momento.
                           </p>
                         </div>
                         <Link
                           href="/dashboard/user/consultar-acervo"
-                          className="mt-4 bg-gray-900 text-white px-6 py-3 rounded-xl text-xs font-black hover:bg-black transition-all uppercase tracking-widest"
+                          className="mt-4 bg-gray-900 dark:bg-[#02cbfe] text-white dark:text-slate-900 px-6 py-3 rounded-xl text-xs font-black hover:bg-black dark:hover:bg-[#02cbfe]/90 transition-all uppercase tracking-widest"
                         >
                           Explorar Acervo
                         </Link>
@@ -305,36 +305,36 @@ export default function MeusEmprestimos() {
       {/* Modal de Confirmação de Renovação */}
       {isModalOpen && empSelecionado && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-300">
-          <div className="bg-white rounded-[2.5rem] p-8 max-w-md w-full shadow-2xl animate-in zoom-in-95 duration-300 relative">
+          <div className="bg-white dark:bg-slate-900 rounded-[2.5rem] p-8 max-w-md w-full shadow-2xl animate-in zoom-in-95 duration-300 relative">
             <button
               onClick={() => setIsModalOpen(false)}
-              className="absolute right-6 top-6 text-gray-400 hover:text-gray-600 transition-colors"
+              className="absolute right-6 top-6 text-gray-400 dark:text-slate-400 hover:text-gray-600 dark:hover:text-slate-200 transition-colors"
             >
               <X size={24} />
             </button>
 
             <div className="flex flex-col items-center text-center space-y-4">
-              <div className="bg-blue-100 p-4 rounded-full">
-                <RefreshCw size={32} className="text-denin" />
+              <div className="bg-blue-100 dark:bg-[#02cbfe]/10 p-4 rounded-full">
+                <RefreshCw size={32} className="text-denin dark:text-[#02cbfe]" />
               </div>
 
               <div className="space-y-2">
-                <h2 className="text-2xl font-bold text-gray-900">
+                <h2 className="text-2xl font-bold text-gray-900 dark:text-slate-100">
                   Confirmar Renovação?
                 </h2>
-                <p className="text-gray-500 text-sm font-medium">
+                <p className="text-gray-500 dark:text-slate-400 text-sm font-medium">
                   Você está solicitando mais 7 dias de prazo para este livro.
                 </p>
               </div>
 
-              <div className="w-full bg-gray-50 rounded-[2rem] p-6 mt-4 space-y-4 text-left border border-gray-100">
+              <div className="w-full bg-gray-50 dark:bg-slate-800 rounded-[2rem] p-6 mt-4 space-y-4 text-left border border-gray-100 dark:border-slate-700">
                 <div className="flex items-start gap-3">
-                  <Book size={16} className="text-gray-400 mt-1" />
+                  <Book size={16} className="text-gray-400 dark:text-slate-400 mt-1" />
                   <div>
-                    <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest">
+                    <p className="text-[10px] font-black text-gray-400 dark:text-slate-400 uppercase tracking-widest">
                       Livro
                     </p>
-                    <p className="text-sm font-bold text-gray-900 line-clamp-2">
+                    <p className="text-sm font-bold text-gray-900 dark:text-slate-100 line-clamp-2">
                       {empSelecionado.titulo}
                     </p>
                   </div>
@@ -342,18 +342,18 @@ export default function MeusEmprestimos() {
 
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest">
+                    <p className="text-[10px] font-black text-gray-400 dark:text-slate-400 uppercase tracking-widest">
                       Prazo Atual
                     </p>
-                    <p className="text-xs font-bold text-gray-500 line-through">
+                    <p className="text-xs font-bold text-gray-500 dark:text-slate-400 line-through">
                       {formatarData(empSelecionado.data_prevista)}
                     </p>
                   </div>
                   <div>
-                    <p className="text-[10px] font-black text-denin uppercase tracking-widest">
+                    <p className="text-[10px] font-black text-denin dark:text-[#02cbfe] uppercase tracking-widest">
                       Novo Prazo
                     </p>
-                    <p className="text-sm font-bold text-denin flex items-center gap-1">
+                    <p className="text-sm font-bold text-denin dark:text-[#02cbfe] flex items-center gap-1">
                       <Calendar size={14} />
                       {formatarData(novaData)}
                     </p>
@@ -365,7 +365,7 @@ export default function MeusEmprestimos() {
                 <button
                   onClick={handleRenovacao}
                   disabled={renovandoId !== null}
-                  className="w-full bg-denin text-white py-4 rounded-2xl font-bold hover:bg-opacity-90 transition-all shadow-lg shadow-blue-100 flex items-center justify-center gap-2 disabled:opacity-70"
+                  className="w-full bg-denin dark:bg-[#02cbfe] text-white dark:text-slate-900 py-4 rounded-2xl font-bold hover:bg-opacity-90 transition-all shadow-lg shadow-blue-100 dark:shadow-[#02cbfe]/10 flex items-center justify-center gap-2 disabled:opacity-70"
                 >
                   {renovandoId !== null ? (
                     <Loader2 className="animate-spin" size={20} />
@@ -375,7 +375,7 @@ export default function MeusEmprestimos() {
                 </button>
                 <button
                   onClick={() => setIsModalOpen(false)}
-                  className="w-full py-4 text-gray-500 font-bold hover:bg-gray-50 rounded-2xl transition-all"
+                  className="w-full py-4 text-gray-500 dark:text-slate-300 font-bold hover:bg-gray-50 dark:hover:bg-slate-800 rounded-2xl transition-all"
                 >
                   Cancelar
                 </button>
