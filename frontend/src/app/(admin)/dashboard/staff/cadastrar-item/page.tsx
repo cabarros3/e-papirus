@@ -4,7 +4,11 @@ import React, { useEffect, useState, useMemo } from 'react';
 import { BookService } from '@/services/book-service';
 import { AuthorService } from '@/services/author-service';
 import { SubjectService } from '@/services/subject-service';
-import { CadastroLivroDTO } from '@/types/livros';
+import {
+  CadastroLivroDTO,
+  TipoAutorLivro,
+  TipoItemLivro,
+} from '@/types/livros';
 import { Autor } from '@/types/autores';
 import { Assunto } from '@/types/assuntos';
 import { toast } from 'sonner';
@@ -26,11 +30,55 @@ import {
 } from 'lucide-react';
 import Link from 'next/link';
 
+const TIPOS_ITEM: { value: TipoItemLivro; label: string }[] = [
+  { value: 'livro', label: 'Livro' },
+  { value: 'dvd', label: 'DVD' },
+  { value: 'artigo', label: 'Artigo' },
+  { value: 'tcc', label: 'TCC' },
+  { value: 'outro', label: 'Outro' },
+];
+
+const PAPEIS_AUTOR: { value: TipoAutorLivro; label: string }[] = [
+  { value: 'aut', label: 'Autor' },
+  { value: 'ctb', label: 'Colaborador' },
+  { value: 'trl', label: 'Tradutor' },
+  { value: 'ill', label: 'Ilustrador' },
+  { value: 'edt', label: 'Editor' },
+  { value: 'cre', label: 'Criador' },
+  { value: 'com', label: 'Compilador' },
+  { value: 'oth', label: 'Outro' },
+];
+
+function validarIsbn(isbn: string): boolean {
+  const normalizado = isbn.replace(/[\s-]/g, '').toUpperCase();
+
+  if (/^\d{9}[\dX]$/.test(normalizado)) {
+    const soma = [...normalizado].reduce(
+      (total, digito, indice) =>
+        total + (10 - indice) * (digito === 'X' ? 10 : Number(digito)),
+      0
+    );
+    return soma % 11 === 0;
+  }
+
+  if (/^\d{13}$/.test(normalizado)) {
+    const soma = [...normalizado].reduce(
+      (total, digito, indice) =>
+        total + Number(digito) * (indice % 2 === 0 ? 1 : 3),
+      0
+    );
+    return soma % 10 === 0;
+  }
+
+  return false;
+}
+
 export default function CadastrarItem() {
   const [autores, setAutores] = useState<Autor[]>([]);
   const [assuntos, setAssuntos] = useState<Assunto[]>([]);
   const [loadingData, setLoadingData] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [erroIsbn, setErroIsbn] = useState(false);
 
   // Estados para Busca/Auto-complete
   const [buscaAutor, setBuscaAutor] = useState('');
@@ -84,8 +132,28 @@ export default function CadastrarItem() {
       return;
     }
 
-    setIsSubmitting(true);
     const formData = new FormData(e.currentTarget);
+    const isbn = String(formData.get('isbn') ?? '').trim();
+    const tipoItem = TIPOS_ITEM.find(
+      ({ value }) => value === formData.get('tipo_item')
+    )?.value;
+    const tipoAutor = PAPEIS_AUTOR.find(
+      ({ value }) => value === formData.get('tipo_autor')
+    )?.value;
+
+    if (isbn && !validarIsbn(isbn)) {
+      setErroIsbn(true);
+      toast.error('Informe um ISBN-10 ou ISBN-13 válido.');
+      return;
+    }
+
+    setErroIsbn(false);
+    if (!tipoItem || !tipoAutor) {
+      toast.error('Selecione um tipo de item e o papel do autor.');
+      return;
+    }
+
+    setIsSubmitting(true);
 
     try {
       const payload: CadastroLivroDTO = {
@@ -93,10 +161,26 @@ export default function CadastrarItem() {
         id_assunto: assuntoSelecionado.id_assunto,
         editora: String(formData.get('editora')),
         ano_publicacao: Number(formData.get('ano_publicacao')),
-        autores: [autorSelecionado.id_autor],
+        autores: [
+          {
+            id_autor: autorSelecionado.id_autor,
+            tipo_autor: tipoAutor,
+            eh_autor_principal: true,
+          },
+        ],
+        isbn: isbn || null,
+        tipo_item: tipoItem,
+        serie_colecao:
+          String(formData.get('serie_colecao') ?? '').trim() || null,
+        edicao: String(formData.get('edicao') ?? '').trim() || null,
+        volume: String(formData.get('volume') ?? '').trim() || null,
+        classificacao:
+          String(formData.get('classificacao') ?? '').trim() || null,
+        numero_cutter:
+          String(formData.get('numero_cutter') ?? '').trim() || null,
         cidade_publicacao: String(formData.get('cidade_publicacao')),
         nota_resumo: String(formData.get('nota_resumo')),
-        descricao_fisica: String(formData.get('descricao_fisica')), // Novo campo
+        descricao_fisica: String(formData.get('descricao_fisica')),
         capa: String(formData.get('capa')),
       };
 
@@ -109,6 +193,7 @@ export default function CadastrarItem() {
       setAssuntoSelecionado(null);
       setBuscaAutor('');
       setBuscaAssunto('');
+      setErroIsbn(false);
     } catch (err) {
       toast.error('Erro ao realizar o cadastro.');
     } finally {
@@ -148,7 +233,7 @@ export default function CadastrarItem() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             <div className="space-y-1 lg:col-span-2">
               <label className="text-xs font-bold text-gray-600 dark:text-slate-100">
-                Título do Livro
+                Título da Obra
               </label>
               <input
                 name="titulo"
@@ -234,6 +319,155 @@ export default function CadastrarItem() {
                   ))}
                 </div>
               )}
+            </div>
+
+            <div className="space-y-1">
+              <label
+                htmlFor="tipo_autor"
+                className="text-xs font-bold text-gray-600 dark:text-slate-100"
+              >
+                Papel do autor principal
+              </label>
+              <select
+                id="tipo_autor"
+                name="tipo_autor"
+                defaultValue="aut"
+                required
+                className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-slate-300 bg-white dark:bg-slate-800 text-gray-900 dark:text-slate-100 focus:ring-2 focus:ring-denin dark:focus:ring-[#02cbfe] dark:focus:border-[#02cbfe] outline-none"
+              >
+                {PAPEIS_AUTOR.map(({ value, label }) => (
+                  <option key={value} value={value}>
+                    {label}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div className="space-y-6 pt-6 border-t border-gray-50 dark:border-slate-700">
+          <h2 className="text-[10px] dark:text-base font-black text-gray-400 dark:text-slate-100 uppercase tracking-widest flex items-center gap-2">
+            <BookOpen size={14} /> Catalogação Avançada
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="space-y-1">
+              <label
+                htmlFor="tipo_item"
+                className="text-xs font-bold text-gray-600 dark:text-slate-100"
+              >
+                Tipo de item
+              </label>
+              <select
+                id="tipo_item"
+                name="tipo_item"
+                defaultValue="livro"
+                required
+                className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-slate-300 bg-white dark:bg-slate-800 text-gray-900 dark:text-slate-100 focus:ring-2 focus:ring-denin dark:focus:ring-[#02cbfe] dark:focus:border-[#02cbfe] outline-none"
+              >
+                {TIPOS_ITEM.map(({ value, label }) => (
+                  <option key={value} value={value}>
+                    {label}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="space-y-1">
+              <label
+                htmlFor="isbn"
+                className="text-xs font-bold text-gray-600 dark:text-slate-100"
+              >
+                ISBN
+              </label>
+              <input
+                id="isbn"
+                name="isbn"
+                type="text"
+                inputMode="numeric"
+                maxLength={17}
+                aria-invalid={erroIsbn}
+                aria-describedby={erroIsbn ? 'isbn-error' : undefined}
+                onChange={() => erroIsbn && setErroIsbn(false)}
+                className={`w-full px-4 py-3 rounded-xl border bg-white dark:bg-slate-800 text-gray-900 dark:text-slate-100 placeholder:text-gray-400 dark:placeholder:text-slate-400 focus:ring-2 focus:ring-denin dark:focus:ring-[#02cbfe] dark:focus:border-[#02cbfe] outline-none ${
+                  erroIsbn
+                    ? 'border-red-500 dark:border-red-400'
+                    : 'border-gray-200 dark:border-slate-300'
+                }`}
+                placeholder="978-85-00000-00-0"
+              />
+              {erroIsbn && (
+                <p
+                  id="isbn-error"
+                  className="text-xs text-red-600 dark:text-red-400"
+                >
+                  Informe um ISBN-10 ou ISBN-13 válido.
+                </p>
+              )}
+            </div>
+            <div className="space-y-1">
+              <label
+                htmlFor="serie_colecao"
+                className="text-xs font-bold text-gray-600 dark:text-slate-100"
+              >
+                Série / Coleção
+              </label>
+              <input
+                id="serie_colecao"
+                name="serie_colecao"
+                className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-slate-300 bg-white dark:bg-slate-800 text-gray-900 dark:text-slate-100 placeholder:text-gray-400 dark:placeholder:text-slate-400 focus:ring-2 focus:ring-denin dark:focus:ring-[#02cbfe] dark:focus:border-[#02cbfe] outline-none"
+              />
+            </div>
+            <div className="space-y-1">
+              <label
+                htmlFor="edicao"
+                className="text-xs font-bold text-gray-600 dark:text-slate-100"
+              >
+                Edição
+              </label>
+              <input
+                id="edicao"
+                name="edicao"
+                className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-slate-300 bg-white dark:bg-slate-800 text-gray-900 dark:text-slate-100 placeholder:text-gray-400 dark:placeholder:text-slate-400 focus:ring-2 focus:ring-denin dark:focus:ring-[#02cbfe] dark:focus:border-[#02cbfe] outline-none"
+              />
+            </div>
+            <div className="space-y-1">
+              <label
+                htmlFor="volume"
+                className="text-xs font-bold text-gray-600 dark:text-slate-100"
+              >
+                Volume
+              </label>
+              <input
+                id="volume"
+                name="volume"
+                className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-slate-300 bg-white dark:bg-slate-800 text-gray-900 dark:text-slate-100 placeholder:text-gray-400 dark:placeholder:text-slate-400 focus:ring-2 focus:ring-denin dark:focus:ring-[#02cbfe] dark:focus:border-[#02cbfe] outline-none"
+              />
+            </div>
+            <div className="space-y-1">
+              <label
+                htmlFor="classificacao"
+                className="text-xs font-bold text-gray-600 dark:text-slate-100"
+              >
+                Classificação
+              </label>
+              <input
+                id="classificacao"
+                name="classificacao"
+                className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-slate-300 bg-white dark:bg-slate-800 text-gray-900 dark:text-slate-100 placeholder:text-gray-400 dark:placeholder:text-slate-400 focus:ring-2 focus:ring-denin dark:focus:ring-[#02cbfe] dark:focus:border-[#02cbfe] outline-none"
+                placeholder="CDD ou CDU"
+              />
+            </div>
+            <div className="space-y-1">
+              <label
+                htmlFor="numero_cutter"
+                className="text-xs font-bold text-gray-600 dark:text-slate-100"
+              >
+                Número Cutter
+              </label>
+              <input
+                id="numero_cutter"
+                name="numero_cutter"
+                className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-slate-300 bg-white dark:bg-slate-800 text-gray-900 dark:text-slate-100 placeholder:text-gray-400 dark:placeholder:text-slate-400 focus:ring-2 focus:ring-denin dark:focus:ring-[#02cbfe] dark:focus:border-[#02cbfe] outline-none"
+              />
             </div>
           </div>
         </div>
