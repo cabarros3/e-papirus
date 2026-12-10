@@ -24,6 +24,8 @@ final class IndexTest extends TestCase
     private const CAMPOS_DO_LIVRO = [
         'id_livro', 'titulo', 'capa', 'editora', 'ano_publicacao',
         'cidade_publicacao', 'nota_resumo', 'descricao_fisica',
+        'isbn', 'tipo_item', 'serie_colecao', 'edicao', 'volume',
+        'classificacao', 'numero_cutter', 'autores',
         'nome_assunto', 'nomes_autores',
     ];
 
@@ -102,6 +104,35 @@ final class IndexTest extends TestCase
         $this->assertEquals($id, $corpo['dados']['id_livro']);
         $this->assertSame('Titulo de Consulta', $corpo['dados']['titulo']);
         $this->assertNotEmpty($corpo['dados']['nome_assunto']);
+    }
+
+    public function testListagemRetornaPapelEIndicadorDoAutorPrincipal(): void
+    {
+        $id = $this->criarLivro([
+            'autores' => [
+                [
+                    'id_autor' => self::ID_AUTOR_SEED_DOIS,
+                    'tipo_autor' => 'trl',
+                    'eh_autor_principal' => false,
+                ],
+                [
+                    'id_autor' => self::ID_AUTOR_SEED_UM,
+                    'tipo_autor' => 'aut',
+                    'eh_autor_principal' => true,
+                ],
+            ],
+        ]);
+
+        $livro = $this->corpo($this->consultar())['dados'];
+        $livro = array_values(array_filter($livro, function ($item) use ($id) {
+            return (int) $item['id_livro'] === $id;
+        }))[0];
+
+        $this->assertSame(self::NOME_AUTOR_SEED_UM, $livro['autores'][0]['nome_autor']);
+        $this->assertTrue($livro['autores'][0]['eh_autor_principal']);
+        $this->assertSame(self::NOME_AUTOR_SEED_DOIS, $livro['autores'][1]['nome_autor']);
+        $this->assertSame('trl', $livro['autores'][1]['tipo_autor']);
+        $this->assertFalse($livro['autores'][1]['eh_autor_principal']);
     }
 
     public function testConsultaPorIdInexistenteRetorna404(): void

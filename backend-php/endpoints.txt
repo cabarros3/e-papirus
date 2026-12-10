@@ -72,12 +72,15 @@ update_autor {
 LIVROS
 
 /api/livros/create.php
+/api/livros/update.php
 /api/livros/index.php
 
 
-body da requisição para criar LIVROS
+Corpo para criar ou atualizar um livro (`POST` em `create.php`, `PUT` em `update.php`).
+No `PUT`, inclua também o `id_livro`:
 
 {
+  "id_livro": 1,
   "titulo": "Harry Potter e a Pedra Filosofal",
   "id_assunto": 1,
   "editora": "Rocco",
@@ -86,10 +89,35 @@ body da requisição para criar LIVROS
   "nota_resumo": "O livro conta a história de um menino bruxo...",
   "capa": "https://exemplo.com/capa-harry-potter.jpg",
   "descricao_fisica": "224 p.; 21 cm",
-  "autores": [1]
+  "isbn": "978-85-325-3078-2",
+  "tipo_item": "livro",
+  "serie_colecao": "Harry Potter",
+  "edicao": "1ª edição",
+  "volume": "Vol. 1",
+  "classificacao": "CDD 823",
+  "numero_cutter": "R793h",
+  "autores": [
+    {
+      "id_autor": 1,
+      "tipo_autor": "aut",
+      "eh_autor_principal": true
+    },
+    {
+      "id_autor": 2,
+      "tipo_autor": "trl",
+      "eh_autor_principal": false
+    }
+  ]
 }
 
-TYPE 
+Os campos de catalogação são opcionais, exceto `tipo_item`, que assume `livro` quando omitido.
+Valores aceitos para `tipo_item`: `livro`, `dvd`, `artigo`, `tcc` e `outro`.
+`autores` aceita objetos com `id_autor`, `tipo_autor` e `eh_autor_principal`; os códigos de papel
+suportados seguem códigos MARC 21 (`aut`, `ctb`, `trl`, `ill`, `edt`, `cre`, `com`, `oth`).
+Quando nenhum autor informa `eh_autor_principal`, o primeiro é marcado como principal; `tipo_autor`
+assume `aut` quando omitido.
+Para compatibilidade com clientes existentes, também é aceita a lista antiga de IDs (`"autores": [1]`).
+Quando a lista de autores não estiver vazia, deve haver exatamente um autor principal.
 
 {
   titulo: string,
@@ -100,8 +128,19 @@ TYPE
   nota_resumo: string,
   capa: string,
   descricao_fisica: string,
-  autores: Autores[]  // array do tipo autores
+  isbn?: string,
+  tipo_item?: "livro" | "dvd" | "artigo" | "tcc" | "outro",
+  serie_colecao?: string,
+  edicao?: string,
+  volume?: string,
+  classificacao?: string,
+  numero_cutter?: string,
+  autores: { id_autor: number, tipo_autor: string, eh_autor_principal?: boolean }[]
 }
+
+Resposta de consulta (`GET /api/livros/index.php` ou `GET /api/livros/index.php?id=1`) inclui os campos
+de catalogação e `autores`, uma lista de objetos com `id_autor`, `nome_autor`, `tipo_autor` e
+`eh_autor_principal`. O campo legado `nomes_autores` continua disponível.
 
 EXEMPLARES
 

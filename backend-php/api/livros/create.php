@@ -2,6 +2,7 @@
 require_once '../../config/cors.php';
 require_once '../../config/utils.php';
 require_once '../../db/db.php';
+require_once 'fields.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     enviarResposta("erro", "Método inválido. Use POST.", null, 405);
@@ -21,10 +22,12 @@ if(
     enviarResposta("erro", "Dados incompletos. Informe id_assunto, titulo, editora, ano_publicacao e a lista de autores.", null, 400);
 }
 
+$camposCatalogacao = camposCatalogacaoDoLivro($data);
+$autores = normalizarAutoresDoLivro($data->autores);
+
 try {
     $pdo->beginTransaction();
 
-    // 2. Query atualizada com todos os 8 campos da sua tabela
     $sqlLivro = "INSERT INTO livro (
                     id_assunto, 
                     titulo, 
@@ -33,32 +36,50 @@ try {
                     ano_publicacao, 
                     nota_resumo, 
                     capa, 
-                    descricao_fisica
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+                    descricao_fisica,
+                    isbn,
+                    tipo_item,
+                    serie_colecao,
+                    edicao,
+                    volume,
+                    classificacao,
+                    numero_cutter
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
     
     $stmt = $pdo->prepare($sqlLivro);
     
-    // 3. Execução com tratamento de campos opcionais (NULL)
-    // Se o campo não vier no JSON, enviamos null para o banco.
     $stmt->execute([
-        $data->id_assunto,                                                  // Obrigatório
-        $data->titulo,                                                      // Obrigatório
-        $data->editora,                                                     // Obrigatório
-        isset($data->cidade_publicacao) ? $data->cidade_publicacao : null,  // Opcional
-        $data->ano_publicacao,                                              // Obrigatório
-        isset($data->nota_resumo) ? $data->nota_resumo : null,              // Opcional
-        isset($data->capa) ? $data->capa : null,                            // Opcional (URL ou nome do arquivo)
-        isset($data->descricao_fisica) ? $data->descricao_fisica : null     // Opcional
+        $data->id_assunto,
+        $data->titulo,
+        $data->editora,
+        isset($data->cidade_publicacao) ? $data->cidade_publicacao : null,
+        $data->ano_publicacao,
+        isset($data->nota_resumo) ? $data->nota_resumo : null,
+        isset($data->capa) ? $data->capa : null,
+        isset($data->descricao_fisica) ? $data->descricao_fisica : null,
+        $camposCatalogacao['isbn'],
+        $camposCatalogacao['tipo_item'],
+        $camposCatalogacao['serie_colecao'],
+        $camposCatalogacao['edicao'],
+        $camposCatalogacao['volume'],
+        $camposCatalogacao['classificacao'],
+        $camposCatalogacao['numero_cutter']
     ]);
 
     $idLivro = $pdo->lastInsertId();
 
-    // 4. Inserção na tabela de ligação (LIVRO_AUTOR)
-    $sqlAutor = "INSERT INTO livro_autor (id_livro, id_autor) VALUES (?, ?)";
+    $sqlAutor = "INSERT INTO livro_autor (
+                    id_livro, id_autor, tipo_autor, eh_autor_principal
+                ) VALUES (?, ?, ?, ?)";
     $stmtAutor = $pdo->prepare($sqlAutor);
 
-    foreach ($data->autores as $idAutor) {
-        $stmtAutor->execute([$idLivro, $idAutor]);
+    foreach ($autores as $autor) {
+        $stmtAutor->execute([
+            $idLivro,
+            $autor['id_autor'],
+            $autor['tipo_autor'],
+            $autor['eh_autor_principal'],
+        ]);
     }
 
     $pdo->commit();

@@ -63,6 +63,66 @@ final class UpdateTest extends TestCase
         $this->assertNotSame($antes['nome_assunto'], $depois['nome_assunto']);
     }
 
+    public function testAtualizacaoPersisteCatalogacaoEPapeisDosAutores(): void
+    {
+        $id = $this->criarLivro();
+
+        $resposta = $this->atualizarLivro($id, [
+            'isbn' => '9788576082675',
+            'tipo_item' => 'dvd',
+            'serie_colecao' => 'Série Atualizada',
+            'edicao' => 'Edição revisada',
+            'volume' => 'Vol. 4',
+            'classificacao' => 'CDU 004',
+            'numero_cutter' => 'M123x',
+            'autores' => [
+                [
+                    'id_autor' => self::ID_AUTOR_SEED_UM,
+                    'tipo_autor' => 'ctb',
+                    'eh_autor_principal' => true,
+                ],
+            ],
+        ]);
+
+        $this->assertSame(200, $resposta->getStatusCode(), (string) $resposta->getBody());
+
+        $livro = $this->dadosDoLivro($id);
+        $this->assertSame('9788576082675', $livro['isbn']);
+        $this->assertSame('dvd', $livro['tipo_item']);
+        $this->assertSame('Série Atualizada', $livro['serie_colecao']);
+        $this->assertSame('Edição revisada', $livro['edicao']);
+        $this->assertSame('Vol. 4', $livro['volume']);
+        $this->assertSame('CDU 004', $livro['classificacao']);
+        $this->assertSame('M123x', $livro['numero_cutter']);
+        $this->assertSame('ctb', $livro['autores'][0]['tipo_autor']);
+        $this->assertTrue($livro['autores'][0]['eh_autor_principal']);
+    }
+
+    public function testAtualizacaoLegadaPreservaCamposDeCatalogacaoOmitidos(): void
+    {
+        $id = $this->criarLivro([
+            'isbn' => '9788576082675',
+            'tipo_item' => 'artigo',
+            'serie_colecao' => 'Coleção preservada',
+            'edicao' => '2ª edição',
+            'volume' => 'Vol. 3',
+            'classificacao' => 'CDD 005.1',
+            'numero_cutter' => 'S587c',
+        ]);
+
+        $this->atualizarLivro($id, ['titulo' => 'Título atualizado']);
+
+        $livro = $this->dadosDoLivro($id);
+        $this->assertSame('Título atualizado', $livro['titulo']);
+        $this->assertSame('9788576082675', $livro['isbn']);
+        $this->assertSame('artigo', $livro['tipo_item']);
+        $this->assertSame('Coleção preservada', $livro['serie_colecao']);
+        $this->assertSame('2ª edição', $livro['edicao']);
+        $this->assertSame('Vol. 3', $livro['volume']);
+        $this->assertSame('CDD 005.1', $livro['classificacao']);
+        $this->assertSame('S587c', $livro['numero_cutter']);
+    }
+
     public function testAtualizacaoNaoAfetaOutrosLivros(): void
     {
         $idAlterado = $this->criarLivro(['titulo' => 'Livro Alterado']);
