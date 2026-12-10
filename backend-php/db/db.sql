@@ -23,12 +23,21 @@ CREATE TABLE IF NOT EXISTS livro (
     nota_resumo TEXT,
     capa VARCHAR(255) NULL,
     descricao_fisica TEXT,
+    isbn VARCHAR(20) NULL,
+    tipo_item ENUM('livro','dvd','artigo','tcc','outro') NOT NULL DEFAULT 'livro',
+    serie_colecao VARCHAR(150) NULL,
+    edicao VARCHAR(50) NULL,
+    volume VARCHAR(50) NULL,
+    classificacao VARCHAR(50) NULL,
+    numero_cutter VARCHAR(30) NULL,
     FOREIGN KEY (id_assunto) REFERENCES assunto(id_assunto)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE IF NOT EXISTS livro_autor (
     id_livro INT,
     id_autor INT,
+    tipo_autor VARCHAR(50) NOT NULL DEFAULT 'aut',
+    eh_autor_principal BOOLEAN NOT NULL DEFAULT FALSE,
     PRIMARY KEY (id_livro, id_autor),
     FOREIGN KEY (id_livro) REFERENCES livro(id_livro),
     FOREIGN KEY (id_autor) REFERENCES autor(id_autor)
