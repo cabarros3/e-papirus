@@ -1,7 +1,30 @@
-// src/types/livro.ts
-import { ApiResponse } from './api';
+export type TipoItemLivro = 'livro' | 'dvd' | 'artigo' | 'tcc' | 'outro';
 
-// Interface para LISTAGEM (O que vem do GET)
+export type TipoAutorLivro =
+  | 'aut'
+  | 'ctb'
+  | 'trl'
+  | 'ill'
+  | 'edt'
+  | 'cre'
+  | 'com'
+  | 'oth';
+
+export interface AutorLivro {
+  id_autor: number;
+  nome_autor: string;
+  tipo_autor: TipoAutorLivro;
+  eh_autor_principal: boolean;
+}
+
+export interface AutorLivroDTO {
+  id_autor: number;
+  tipo_autor?: TipoAutorLivro;
+  eh_autor_principal?: boolean;
+}
+
+export type AutorLivroInput = number | AutorLivroDTO;
+
 export interface Livro {
   id_livro: number;
   titulo: string;
@@ -9,26 +32,41 @@ export interface Livro {
   ano_publicacao: string;
   nome_assunto: string;
   nomes_autores: string;
-  // Adicionei opcionais que vi no seu código PHP, caso precise no futuro:
+  autores: AutorLivro[];
   cidade_publicacao?: string;
   descricao_fisica?: string;
   nota_resumo?: string;
   capa: string;
+  isbn?: string | null;
+  tipo_item?: TipoItemLivro;
+  serie_colecao?: string | null;
+  edicao?: string | null;
+  volume?: string | null;
+  classificacao?: string | null;
+  numero_cutter?: string | null;
 }
 
-// Interface para CADASTRO (O que você manda no POST)
 export interface CadastroLivroDTO {
   titulo: string;
   id_assunto: number;
   editora: string;
   ano_publicacao: number;
-  autores: number[];
-  // Opcionais do cadastro (baseado no seu PHP):
+  autores: AutorLivroInput[];
   cidade_publicacao?: string;
   nota_resumo?: string;
   descricao_fisica?: string;
   capa?: string;
+  isbn?: string | null;
+  tipo_item?: TipoItemLivro;
+  serie_colecao?: string | null;
+  edicao?: string | null;
+  volume?: string | null;
+  classificacao?: string | null;
+  numero_cutter?: string | null;
 }
 
-// Tipo para a resposta completa (se você padronizar o JSON de livros igual aos outros)
-export type LivroResponse = ApiResponse<Livro>;
+export interface LivroResponse {
+  status: string;
+  mensagem: string;
+  dados: Livro | Livro[] | null;
+}

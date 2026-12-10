@@ -1,9 +1,22 @@
 import { API_URL, defaultHeaders } from './api';
-import { Livro, CadastroLivroDTO } from '@/types/livros';
+import type { CadastroLivroDTO, Livro } from '@/types/livros';
 
-// Interface estendida para o Update
 export interface UpdateLivroDTO extends CadastroLivroDTO {
   id_livro: number;
+}
+
+function normalizarLivros(dados: unknown): Livro[] {
+  if (!Array.isArray(dados)) return [];
+
+  return dados.map((livro: Livro) => ({
+    ...livro,
+    nomes_autores: livro.nomes_autores ?? '',
+    cidade_publicacao: livro.cidade_publicacao ?? '',
+    descricao_fisica: livro.descricao_fisica ?? '',
+    nota_resumo: livro.nota_resumo ?? '',
+    capa: livro.capa ?? '',
+    autores: livro.autores ?? [],
+  }));
 }
 
 export class BookService {
@@ -23,8 +36,7 @@ export class BookService {
       if (!response.ok) return [];
       const json = await response.json();
 
-      // AJUSTE: Tenta pegar de 'dados' (seu padrão PHP) ou 'data'
-      return json.dados || json.data || (Array.isArray(json) ? json : []);
+      return normalizarLivros(json.dados || json.data || json);
     } catch (error) {
       console.error('Erro no fetch:', error);
       return [];
@@ -42,7 +54,7 @@ export class BookService {
       });
       if (!response.ok) return [];
       const json = await response.json();
-      return json.dados || json.data || [];
+      return normalizarLivros(json.dados || json.data || []);
     } catch (error) {
       return [];
     }
