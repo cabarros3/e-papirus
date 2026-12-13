@@ -69,7 +69,7 @@ export default function Header() {
               className="group-hover:rotate-3 transition-transform"
             />
             <span className="font-black text-3xl tracking-tighter text-gray-900 dark:text-white transition-colors">
-              <span className="text-denin">e</span>-Papirus
+              <span className="text-denin dark:text-vivid-sky">e</span>-Papirus
             </span>
           </Link>
         </div>

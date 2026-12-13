@@ -71,15 +71,15 @@ export default function Home() {
             <Image
               src="/img/ep-3d.png"
               alt="Logo e-Papirus"
-              width={120}
-              height={120}
+              width={160}
+              height={160}
               className="mx-auto drop-shadow-2xl animate-in fade-in zoom-in duration-700"
             />
 
             <div className="space-y-6">
               <h1 className="text-5xl md:text-6xl font-extrabold tracking-tight text-gray-900 dark:text-slate-100 transition-colors">
                 <Link href="/">
-                  <span className="text-denin dark:text-[#02cbfe]">e</span>-Papirus
+                  <span className="text-denin dark:text-vivid-sky">e</span>-Papirus
                 </Link>
               </h1>
               <p className="md:text-xl text-gray-600 dark:text-slate-300 max-w-3xl mx-auto leading-relaxed transition-colors">
