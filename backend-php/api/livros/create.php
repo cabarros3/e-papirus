@@ -78,7 +78,7 @@ try {
             $idLivro,
             $autor['id_autor'],
             $autor['tipo_autor'],
-            $autor['eh_autor_principal'],
+            (int) $autor['eh_autor_principal'],
         ]);
     }
 

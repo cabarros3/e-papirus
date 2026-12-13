@@ -50,7 +50,20 @@ final class DevolverTest extends TestCase
 
     public function testDevolucaoNoDiaDoVencimentoNaoEhAtraso(): void
     {
-        // (sem alteracoes)
+        $emprestimo = $this->criarEmprestimo([
+            'data_prevista' => $this->dataEmDias(0),
+        ]);
+
+        $resposta = $this->devolverEmprestimo($emprestimo['id_emprestimo']);
+        $corpo = $this->corpo($resposta);
+
+        $this->assertSame(200, $resposta->getStatusCode(), (string) $resposta->getBody());
+        $this->assertSame('sucesso', $corpo['status']);
+        $this->assertStringNotContainsString('atraso', $corpo['mensagem']);
+
+        $registro = $this->emprestimoNoBanco($emprestimo['id_emprestimo']);
+        $this->assertSame($this->dataEmDias(0), $registro['data_devolucao']);
+        $this->assertSame('quarentena', $this->disponibilidadeDoExemplar($emprestimo['id_exemplar']));
     }
 
     public function testDevolucaoEmAtrasoRetorna200ComAvisoDeAtraso(): void
