@@ -5,7 +5,6 @@ import Footer from '@/components/footer';
 import BannerBackground from '@/components/visual/banner-background';
 import {
   Github,
-  GraduationCap,
   Code2,
   Users,
   Rocket,
@@ -24,13 +23,13 @@ export default function SobrePage() {
     },
     {
       nome: 'Dayvson',
-      função: 'Frontend Developer',
+      função: 'Full Stack Developer',
       github: 'https://github.com/Devs097518',
       foto: 'https://avatars.githubusercontent.com/u/86844423?v=4',
     },
     {
       nome: 'Luhan Felipe',
-      função: 'Frontend Developer',
+      função: 'Full Stack Developer',
       github: 'https://github.com/luhanfelipe',
       foto: 'https://avatars.githubusercontent.com/u/216249946?v=4',
     },
@@ -68,10 +67,6 @@ export default function SobrePage() {
       <main className="relative z-10 grow flex flex-col items-center">
         {/* HERO SECTION - CONTEXTO ACADÊMICO */}
         <section className="mx-auto mt-12 w-full max-w-4xl rounded-3xl border border-white/60 bg-white/40 px-6 py-10 text-center shadow-2xl shadow-slate-900/10 backdrop-blur-md transition-colors dark:border-slate-500/30 dark:bg-slate-900/60 dark:shadow-black/40 md:mt-16 md:px-10 md:py-12">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-denin/10 dark:bg-[#02cbfe]/10 text-denin dark:text-[#02cbfe] text-sm font-bold mb-6 animate-in fade-in slide-in-from-top-4 duration-700">
-            <GraduationCap size={18} />
-            IFPE Campus Igarassu
-          </div>
           <h1 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-slate-100 mb-6 tracking-tight">
             Sobre o Projeto <span className="text-denin dark:text-[#02cbfe]">e-Papirus</span>
           </h1>
