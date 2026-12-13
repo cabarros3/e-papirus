@@ -39,7 +39,8 @@ O script:
 2. roda `docker swarm init` se o Swarm ainda estiver inativo nesta máquina;
 3. para os containers do Docker Compose, se estiverem rodando, já que usam as mesmas portas;
 4. constrói as imagens `epapirus-backend:latest` e `epapirus-frontend:latest` (`docker compose build`);
-5. publica o stack `epapirus` e espera os serviços ficarem prontos.
+5. publica o stack `epapirus` e espera os serviços ficarem prontos;
+6. força a atualização do backend e do frontend para carregar as imagens locais recém-construídas.
 
 > **Primeira subida:** o stack usa o volume `epapirus_mysql_data`, diferente do volume do Compose (`e-papirus_mysql_data`). Por isso o banco é criado do zero, com o `db.sql` e o `seed.sql`.
 
@@ -94,7 +95,7 @@ Além de containers que param, o Swarm também substitui réplicas **não saudá
 | :--- | :--- |
 | Escalar o backend para 5 réplicas | `docker service scale epapirus_backend=5` |
 | Voltar para 3 réplicas | `docker service scale epapirus_backend=3` |
-| Aplicar mudanças de código (rebuild + rolling update) | `./scripts/swarm-deploy.sh` |
+| Aplicar mudanças de código (rebuild + atualizar backend e frontend) | `./scripts/swarm-deploy.sh` |
 | Forçar a recriação das réplicas, uma por vez | `docker service update --force epapirus_backend` |
 
 ---

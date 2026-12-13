@@ -37,5 +37,9 @@ docker compose build
 echo ">> Publicando o stack '$STACK_NAME'..."
 docker stack deploy --detach=false -c docker-stack.yml "$STACK_NAME"
 
+echo ">> Atualizando os serviços da aplicação para carregar as imagens locais..."
+docker service update --force --detach=false "${STACK_NAME}_backend"
+docker service update --force --detach=false "${STACK_NAME}_frontend"
+
 echo
 docker service ls --filter "label=com.docker.stack.namespace=$STACK_NAME"
