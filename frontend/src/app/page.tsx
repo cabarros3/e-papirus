@@ -71,9 +71,9 @@ export default function Home() {
             <Image
               src="/img/ep-3d.png"
               alt="Logo e-Papirus"
-              width={160}
-              height={160}
-              className="mx-auto drop-shadow-2xl animate-in fade-in zoom-in duration-700"
+              width={240}
+              height={240}
+              className="mx-auto h-48 w-48 drop-shadow-2xl animate-in fade-in zoom-in duration-700 md:h-60 md:w-60"
             />
 
             <div className="space-y-6">
