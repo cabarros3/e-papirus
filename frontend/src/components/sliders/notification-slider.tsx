@@ -40,14 +40,10 @@ export default function NotificationSlider() {
           As classes [&_...] selecionam elementos internos do Swiper sem precisar de CSS externo
       */}
       <div
-        className="relative overflow-hidden 
-        bg-[#F8F4E3] dark:bg-slate-900
-        rounded-2xl 
-        shadow-xl shadow-[#5C4033]/5 dark:shadow-none
-        border border-[#A9A9A9]/30 dark:border-slate-700
-        backdrop-blur-xl
-        transition-all duration-300
-        hover:shadow-[0_0_20px_rgba(0,127,255,0.15)] dark:hover:shadow-black/25
+        className="relative overflow-hidden rounded-2xl
+        border border-white/60 bg-white/50 shadow-sm backdrop-blur-md
+        transition-all duration-300 dark:border-slate-500/30 dark:bg-slate-900/60 dark:shadow-black/20
+        hover:shadow-[0_0_20px_rgba(0,127,255,0.15)] dark:hover:shadow-black/30
         [&_.swiper-pagination]:bottom-4
         [&_.swiper-pagination-bullet]:bg-[#A9A9A9]/50
         dark:[&_.swiper-pagination-bullet]:bg-slate-600
@@ -96,13 +92,13 @@ export default function NotificationSlider() {
                   </span>
 
                   <h2 className="text-xl md:text-2xl font-bold 
-                    text-[#5C4033] dark:text-slate-100
+                    text-gray-900 dark:text-slate-100
                     mb-2 transition-colors"
                   >
                     {aviso.titulo}
                   </h2>
 
-                  <p className="text-[#5C4033]/80 dark:text-slate-300
+                  <p className="text-gray-700 dark:text-slate-300
                     leading-relaxed max-w-2xl text-sm md:text-base transition-colors"
                   >
                     {aviso.texto}
