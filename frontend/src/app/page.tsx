@@ -74,7 +74,7 @@ export default function Home() {
 
         <main className="grow flex flex-col gap-16 md:gap-24">
           {/* HERO SECTION */}
-          <section className="flex flex-col gap-8 md:gap-12 justify-center items-center text-center max-w-6xl mx-auto mt-20 md:mt-32 px-4">
+          <section className="mx-auto mt-12 flex w-full max-w-4xl flex-col items-center justify-center gap-8 rounded-3xl border border-white/60 bg-white/40 px-5 py-8 text-center shadow-2xl shadow-slate-900/10 backdrop-blur-md transition-colors duration-300 dark:border-slate-500/30 dark:bg-slate-900/60 dark:shadow-black/40 sm:px-8 sm:py-10 md:mt-16 md:gap-12 md:px-12 md:py-12">
             <Image
               src="/img/logo.png"
               alt="Logo e-Papirus"
