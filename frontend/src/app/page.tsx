@@ -6,7 +6,6 @@ import Image from 'next/image';
 // Componentes de Layout e Visuais
 import Header from '@/components/header';
 import Footer from '@/components/footer';
-import BackgroundShapes from '@/components/visual/background-shapes';
 import Features from '@/components/visual/features';
 import Link from 'next/link';
 
@@ -60,8 +59,16 @@ export default function Home() {
   }, []);
 
   return (
-    <div className="relative min-h-screen flex flex-col font-sans bg-background transition-colors duration-300">
-      <BackgroundShapes />
+    <div className="relative isolate min-h-screen flex flex-col font-sans transition-colors duration-300">
+      <div
+        aria-hidden="true"
+        className="fixed inset-0 -z-10 bg-cover bg-center bg-fixed"
+        style={{ backgroundImage: "url('/img/banner-email.jpeg')" }}
+      />
+      <div
+        aria-hidden="true"
+        className="fixed inset-0 -z-10 bg-white/20 dark:bg-slate-950/70"
+      />
       <Header />
 
       <main className="grow flex flex-col gap-16 md:gap-24">
