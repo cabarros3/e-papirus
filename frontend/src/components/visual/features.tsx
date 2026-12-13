@@ -20,24 +20,20 @@ export default function Features() {
   ];
 
   return (
-    // Aumentado o gap e a margem superior (mt-12) para respirar melhor
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-10 py-12 w-full mt-12 border-t border-gray-100 dark:border-slate-700">
+    <div className="grid w-full grid-cols-1 gap-5 rounded-2xl border border-white/70 bg-white/50 p-5 shadow-sm backdrop-blur-sm dark:border-slate-500/30 dark:bg-slate-800/60 dark:shadow-black/20 sm:p-6 md:grid-cols-3 md:gap-6">
       {items.map((item, i) => (
         <div
           key={i}
-          className="flex flex-col md:flex-row items-center gap-5 text-center md:text-left px-4 group"
+          className="group flex items-center gap-4 px-2 text-left"
         >
-          {/* Container do ícone maior e com mais preenchimento */}
-          <div className="p-4 bg-denin/5 dark:bg-[#02cbfe]/10 rounded-2xl text-denin dark:text-[#02cbfe] ring-1 ring-denin/10 dark:ring-[#02cbfe]/20 group-hover:bg-denin dark:group-hover:bg-[#02cbfe] group-hover:text-white dark:group-hover:text-slate-900 transition-all duration-300">
+          <div className="rounded-2xl bg-denin/5 p-3 text-denin ring-1 ring-denin/10 transition-all duration-300 group-hover:bg-denin group-hover:text-white dark:bg-[#02cbfe]/10 dark:text-[#02cbfe] dark:ring-[#02cbfe]/20 dark:group-hover:bg-[#02cbfe] dark:group-hover:text-slate-900">
             {item.icon}
           </div>
           <div>
-            {/* Título: de text-sm para text-lg */}
-            <h3 className="font-extrabold text-lg text-gray-900 dark:text-slate-100">
+            <h3 className="text-base font-extrabold text-gray-900 dark:text-slate-100">
               {item.title}
             </h3>
-            {/* Descrição: de text-xs para text-base */}
-            <p className="text-base text-gray-500 dark:text-slate-400 leading-snug mt-1.5 font-medium">
+            <p className="mt-1 text-sm font-medium leading-snug text-gray-600 dark:text-slate-300">
               {item.desc}
             </p>
           </div>

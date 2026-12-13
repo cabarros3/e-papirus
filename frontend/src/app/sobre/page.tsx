@@ -2,7 +2,7 @@
 
 import Header from '@/components/header';
 import Footer from '@/components/footer';
-import BackgroundShapes from '@/components/visual/background-shapes';
+import BannerBackground from '@/components/visual/banner-background';
 import {
   Github,
   GraduationCap,
@@ -61,13 +61,13 @@ export default function SobrePage() {
   ];
 
   return (
-    <div className="relative min-h-screen flex flex-col font-sans bg-white dark:bg-slate-950 transition-colors">
-      <BackgroundShapes />
+    <div className="relative isolate min-h-screen flex flex-col font-sans transition-colors">
+      <BannerBackground />
       <Header />
 
-      <main className="grow flex flex-col items-center">
+      <main className="relative z-10 grow flex flex-col items-center">
         {/* HERO SECTION - CONTEXTO ACADÊMICO */}
-        <section className="max-w-4xl w-full px-6 pt-20 pb-16 text-center">
+        <section className="mx-auto mt-12 w-full max-w-4xl rounded-3xl border border-white/60 bg-white/40 px-6 py-10 text-center shadow-2xl shadow-slate-900/10 backdrop-blur-md transition-colors dark:border-slate-500/30 dark:bg-slate-900/60 dark:shadow-black/40 md:mt-16 md:px-10 md:py-12">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-denin/10 dark:bg-[#02cbfe]/10 text-denin dark:text-[#02cbfe] text-sm font-bold mb-6 animate-in fade-in slide-in-from-top-4 duration-700">
             <GraduationCap size={18} />
             IFPE Campus Igarassu
@@ -100,7 +100,7 @@ export default function SobrePage() {
             {desenvolvedores.map((dev, index) => (
               <div
                 key={index}
-                className="group bg-white dark:bg-slate-900 p-6 rounded-2xl border border-gray-100 dark:border-slate-700 shadow-sm hover:shadow-xl dark:hover:shadow-black/20 transition-all duration-300"
+                className="group rounded-2xl border border-white/60 bg-white/50 p-6 shadow-sm backdrop-blur-md transition-all duration-300 hover:shadow-xl dark:border-slate-500/30 dark:bg-slate-900/60 dark:hover:shadow-black/20"
               >
                 <div className="flex items-center gap-4">
                   <div className="relative w-16 h-16 rounded-full overflow-hidden ring-2 ring-denin/10 dark:ring-[#02cbfe]/20 group-hover:ring-denin dark:group-hover:ring-[#02cbfe] transition-all">
@@ -129,9 +129,9 @@ export default function SobrePage() {
 
         {/* SEÇÃO GITHUB & PROJETO */}
         <section className="w-full max-w-6xl px-6 py-16 mb-20">
-          <div className="bg-gray-900 dark:bg-slate-900 rounded-3xl p-8 md:p-12 overflow-hidden relative shadow-2xl border border-transparent dark:border-slate-700">
+          <div className="relative overflow-hidden rounded-3xl border border-white/60 bg-white/40 p-8 shadow-2xl shadow-slate-900/10 backdrop-blur-md transition-colors dark:border-slate-500/30 dark:bg-slate-900/60 dark:shadow-black/40 md:p-12">
             {/* Elemento visual decorativo de fundo */}
-            <div className="absolute top-0 right-0 p-10 opacity-10 text-white pointer-events-none">
+            <div className="pointer-events-none absolute right-0 top-0 p-10 text-slate-900 opacity-5 dark:text-white dark:opacity-10">
               <Code2 size={200} />
             </div>
 
@@ -143,10 +143,10 @@ export default function SobrePage() {
                     Open Source
                   </span>
                 </div>
-                <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
+                <h2 className="mb-6 text-3xl font-bold text-gray-900 dark:text-slate-100 md:text-4xl">
                   Acompanhe o desenvolvimento no GitHub
                 </h2>
-                <p className="text-gray-400 text-lg mb-8 max-w-xl">
+                <p className="mb-8 max-w-xl text-lg text-gray-600 dark:text-slate-300">
                   O projeto utiliza metodologias ágeis e controle de versão
                   rigoroso. Você pode conferir o backlog, issues e o progresso
                   das sprints através do nosso GitHub Project oficial.
@@ -162,7 +162,7 @@ export default function SobrePage() {
                   <Link
                     href="https://github.com/users/cabarros3/projects/3"
                     target="_blank"
-                    className="flex items-center gap-2 px-8 py-4 bg-white/10 text-white border border-white/20 rounded-full font-bold hover:bg-white dark:hover:bg-slate-200 hover:text-gray-900 transition-all"
+                    className="flex items-center gap-2 rounded-full border border-gray-200 bg-white/60 px-8 py-4 font-bold text-gray-800 transition-all hover:bg-gray-900 hover:text-white dark:border-slate-600 dark:bg-slate-800/60 dark:text-slate-100 dark:hover:bg-slate-200 dark:hover:text-gray-900"
                   >
                     GitHub Project <ExternalLink size={18} />
                   </Link>
@@ -170,8 +170,8 @@ export default function SobrePage() {
               </div>
 
               <div className="flex-1 w-full max-w-md">
-                <div className="bg-white/5 border border-white/10 rounded-2xl p-6 backdrop-blur-sm">
-                  <h4 className="text-white font-bold mb-4 flex items-center gap-2">
+                <div className="rounded-2xl border border-gray-200 bg-white/60 p-6 backdrop-blur-sm dark:border-slate-600 dark:bg-slate-800/60">
+                  <h4 className="mb-4 flex items-center gap-2 font-bold text-gray-900 dark:text-slate-100">
                     <Code2 size={18} className="text-denin dark:text-[#02cbfe]" /> Tech Stack
                   </h4>
                   <div className="flex flex-wrap gap-2">
@@ -186,7 +186,7 @@ export default function SobrePage() {
                     ].map((tech) => (
                       <span
                         key={tech}
-                        className="px-3 py-1 bg-white/5 text-gray-300 text-xs rounded-md border border-white/5"
+                        className="rounded-md border border-gray-200 bg-white/60 px-3 py-1 text-xs text-gray-700 dark:border-slate-600 dark:bg-slate-700 dark:text-slate-300"
                       >
                         {tech}
                       </span>
@@ -199,7 +199,9 @@ export default function SobrePage() {
         </section>
       </main>
 
-      <Footer />
+      <div className="relative z-10">
+        <Footer />
+      </div>
     </div>
   );
 }

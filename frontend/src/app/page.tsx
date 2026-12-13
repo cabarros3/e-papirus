@@ -6,6 +6,7 @@ import Image from 'next/image';
 // Componentes de Layout e Visuais
 import Header from '@/components/header';
 import Footer from '@/components/footer';
+import BannerBackground from '@/components/visual/banner-background';
 import Features from '@/components/visual/features';
 import Link from 'next/link';
 
@@ -60,31 +61,23 @@ export default function Home() {
 
   return (
     <div className="relative min-h-screen font-sans transition-colors duration-300">
-      <div
-        aria-hidden="true"
-        className="fixed inset-0 z-0 bg-cover bg-center bg-fixed"
-        style={{ backgroundImage: "url('/img/banner-email.jpeg')" }}
-      />
-      <div
-        aria-hidden="true"
-        className="fixed inset-0 z-0 bg-white/20 dark:bg-slate-950/70"
-      />
+      <BannerBackground />
       <div className="relative z-10 flex min-h-screen flex-col">
         <Header />
 
         <main className="grow flex flex-col gap-16 md:gap-24">
           {/* HERO SECTION */}
-          <section className="mx-auto mt-12 flex w-full max-w-4xl flex-col items-center justify-center gap-8 rounded-3xl border border-white/60 bg-white/40 px-5 py-8 text-center shadow-2xl shadow-slate-900/10 backdrop-blur-md transition-colors duration-300 dark:border-slate-500/30 dark:bg-slate-900/60 dark:shadow-black/40 sm:px-8 sm:py-10 md:mt-16 md:gap-12 md:px-12 md:py-12">
+          <section className="mx-auto mt-12 flex w-full max-w-4xl flex-col items-center justify-center gap-7 rounded-3xl border border-white/60 bg-white/40 px-5 py-8 text-center shadow-2xl shadow-slate-900/10 backdrop-blur-md transition-colors duration-300 dark:border-slate-500/30 dark:bg-slate-900/60 dark:shadow-black/40 sm:px-8 md:mt-16 md:gap-10 md:px-12 md:py-10">
             <Image
               src="/img/logo.png"
               alt="Logo e-Papirus"
-              width={140}
-              height={140}
+              width={120}
+              height={120}
               className="mx-auto drop-shadow-2xl animate-in fade-in zoom-in duration-700"
             />
 
             <div className="space-y-6">
-              <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight text-gray-900 dark:text-slate-100 transition-colors">
+              <h1 className="text-5xl md:text-6xl font-extrabold tracking-tight text-gray-900 dark:text-slate-100 transition-colors">
                 <Link href="/">
                   <span className="text-denin dark:text-[#02cbfe]">e</span>-Papirus
                 </Link>
