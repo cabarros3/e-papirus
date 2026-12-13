@@ -20,9 +20,11 @@ interface BookSliderProps {
 export function BookSlider({ livros, titulo, subtitulo }: BookSliderProps) {
   if (!livros || livros.length === 0) {
     return (
-      <section className="flex flex-col justify-center items-center py-10 gap-2 opacity-50">
-        <h3 className="text-lg text-denin dark:text-[#02cbfe] font-bold transition-colors">{titulo}</h3>
-        <span className="text-gray-400 dark:text-slate-400">
+      <section className="mx-auto flex w-full max-w-4xl flex-col items-center justify-center gap-2 rounded-2xl border border-white/60 bg-white/50 px-6 py-8 text-center shadow-sm backdrop-blur-md dark:border-slate-500/30 dark:bg-slate-900/60 dark:shadow-black/20">
+        <h3 className="text-lg font-bold text-denin transition-colors dark:text-[#02cbfe]">
+          {titulo}
+        </h3>
+        <span className="text-gray-600 dark:text-slate-300">
           Nenhum livro encontrado nesta categoria.
         </span>
       </section>
@@ -31,9 +33,13 @@ export function BookSlider({ livros, titulo, subtitulo }: BookSliderProps) {
 
   return (
     <section className="flex flex-col justify-center py-8">
-      <div className="flex flex-col items-center justify-center gap-2 mb-8 text-center">
-        <h3 className="text-3xl md:text-4xl text-denin dark:text-[#02cbfe] font-bold transition-colors">{titulo}</h3>
-        <p className="text-gray-500 dark:text-slate-400 max-w-2xl px-4 transition-colors">{subtitulo}</p>
+      <div className="mx-auto mb-8 flex w-fit max-w-full flex-col items-center justify-center gap-2 rounded-2xl border border-white/60 bg-white/50 px-6 py-4 text-center shadow-sm backdrop-blur-md transition-colors dark:border-slate-500/30 dark:bg-slate-900/60 dark:shadow-black/20">
+        <h3 className="text-3xl font-bold text-denin transition-colors dark:text-[#02cbfe] md:text-4xl">
+          {titulo}
+        </h3>
+        <p className="max-w-2xl px-4 text-gray-700 transition-colors dark:text-slate-300">
+          {subtitulo}
+        </p>
       </div>
 
       <Carousel

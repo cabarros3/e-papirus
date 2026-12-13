@@ -45,10 +45,9 @@ export default function BooksCard({ livro }: BooksCardProps) {
   };
 
   return (
-    <Card className="relative w-full max-w-[240px] h-full mx-auto 
-      bg-[#F8F4E3] dark:bg-slate-900
-      border border-[#A9A9A9]/30 dark:border-slate-700
-      backdrop-blur-xl shadow-sm 
+    <Card className="relative mx-auto h-full w-full max-w-[240px]
+      border border-white/70 bg-white/55 shadow-sm backdrop-blur-md
+      dark:border-slate-500/30 dark:bg-slate-900/60 dark:shadow-black/20
       hover:shadow-lg dark:hover:shadow-black/30
       hover:-translate-y-1 transition-all duration-300 
       flex flex-col justify-between overflow-hidden group rounded-xl">
@@ -72,7 +71,7 @@ export default function BooksCard({ livro }: BooksCardProps) {
 
         {/* Informações Compactas */}
         <div className="w-full text-left space-y-0.5">
-          <span className="text-[9px] text-[#5C4033] dark:text-slate-400 font-black uppercase tracking-wider line-clamp-1 transition-colors">
+          <span className="text-[9px] font-black uppercase tracking-wider text-gray-600 transition-colors dark:text-slate-400 line-clamp-1">
             {livro.nome_assunto}
           </span>
 
@@ -83,14 +82,14 @@ export default function BooksCard({ livro }: BooksCardProps) {
             {livro.titulo}
           </h3>
 
-          <p className="text-[11px] font-semibold text-[#5C4033] dark:text-slate-300 line-clamp-1 transition-colors">
+          <p className="text-[11px] font-semibold text-gray-700 transition-colors dark:text-slate-300 line-clamp-1">
             {livro.nomes_autores}
           </p>
         </div>
       </CardContent>
 
       <div className="px-4 py-1 relative z-10">
-        <div className="h-[1px] w-full bg-[#A9A9A9]/30 dark:bg-slate-700 transition-colors" />
+        <div className="h-[1px] w-full bg-gray-300/70 transition-colors dark:bg-slate-600" />
       </div>
 
       <CardFooter className="px-4 pb-4 pt-1 relative z-10">
@@ -98,7 +97,7 @@ export default function BooksCard({ livro }: BooksCardProps) {
           onClick={handleReserva}
           variant="secondary"
           size="sm"
-          className="w-full bg-[#A9A9A9]/20 dark:bg-[#02cbfe]/10 text-[#5C4033] dark:text-[#02cbfe]
+          className="w-full bg-gray-900/5 text-gray-700 dark:bg-[#02cbfe]/10 dark:text-[#02cbfe]
           hover:bg-[#007FFF] dark:hover:bg-[#02cbfe] hover:text-white dark:hover:text-slate-900
           font-black text-[10px] h-8 uppercase tracking-tighter transition-all rounded-lg border-none"
         >
