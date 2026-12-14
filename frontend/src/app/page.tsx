@@ -88,7 +88,7 @@ export default function Home() {
               </p>
             </div>
 
-            <div className="w-full sm:w-3/4 md:w-2/3">
+            <div className="w-full sm:w-5/6 md:w-3/4">
               <SearchBar variant="default" />
             </div>
 
