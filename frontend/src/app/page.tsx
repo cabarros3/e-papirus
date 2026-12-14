@@ -65,7 +65,7 @@ export default function Home() {
       <div className="relative z-10 flex min-h-screen flex-col">
         <Header />
 
-        <main className="grow flex flex-col gap-16 md:gap-24">
+        <main className="grow flex flex-col gap-2 md:gap-4">
           {/* HERO SECTION */}
           <section className="mx-auto mt-12 flex w-full max-w-4xl flex-col items-center justify-center gap-3 rounded-3xl border border-white/60 bg-white/40 px-5 py-8 text-center shadow-2xl shadow-slate-900/10 backdrop-blur-md transition-colors duration-300 dark:border-slate-500/30 dark:bg-slate-900/60 dark:shadow-black/40 sm:px-8 md:mt-16 md:gap-4 md:px-12 md:py-10">
             <Image
@@ -100,7 +100,7 @@ export default function Home() {
           </section>
 
           {/* VITRINES DE LIVROS */}
-          <div className="flex flex-col gap-20 pb-24 px-4 md:px-8 lg:px-16">
+          <div className="flex flex-col gap-6 pb-24 px-4 md:gap-8 md:px-8 lg:px-16">
             {loading ? (
               <div className="flex flex-col items-center justify-center py-20 gap-6 opacity-40">
                 <div className="w-12 h-12 border-4 border-denin dark:border-[#02cbfe] border-t-transparent rounded-full animate-spin" />

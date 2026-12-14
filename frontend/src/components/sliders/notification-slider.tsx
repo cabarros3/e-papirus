@@ -35,7 +35,7 @@ const avisos = [
 
 export default function NotificationSlider() {
   return (
-    <div className="w-full max-w-5xl mx-auto py-8 px-4">
+    <div className="w-full max-w-5xl mx-auto py-2 px-4 md:py-3">
       {/* Container com customização de Swiper via Tailwind 
           As classes [&_...] selecionam elementos internos do Swiper sem precisar de CSS externo
       */}
