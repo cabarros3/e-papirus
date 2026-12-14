@@ -67,16 +67,16 @@ export default function Home() {
 
         <main className="grow flex flex-col gap-16 md:gap-24">
           {/* HERO SECTION */}
-          <section className="mx-auto mt-12 flex w-full max-w-4xl flex-col items-center justify-center gap-7 rounded-3xl border border-white/60 bg-white/40 px-5 py-8 text-center shadow-2xl shadow-slate-900/10 backdrop-blur-md transition-colors duration-300 dark:border-slate-500/30 dark:bg-slate-900/60 dark:shadow-black/40 sm:px-8 md:mt-16 md:gap-10 md:px-12 md:py-10">
+          <section className="mx-auto mt-12 flex w-full max-w-4xl flex-col items-center justify-center gap-3 rounded-3xl border border-white/60 bg-white/40 px-5 py-8 text-center shadow-2xl shadow-slate-900/10 backdrop-blur-md transition-colors duration-300 dark:border-slate-500/30 dark:bg-slate-900/60 dark:shadow-black/40 sm:px-8 md:mt-16 md:gap-4 md:px-12 md:py-10">
             <Image
               src="/img/ep-3d.png"
               alt="Logo e-Papirus"
               width={240}
               height={240}
-              className="mx-auto h-48 w-48 drop-shadow-2xl animate-in fade-in zoom-in duration-700 md:h-60 md:w-60"
+              className="mx-auto -mb-2 h-48 w-48 drop-shadow-2xl animate-in fade-in zoom-in duration-700 md:h-60 md:w-60"
             />
 
-            <div className="space-y-6">
+            <div className="space-y-2 md:space-y-3">
               <h1 className="text-5xl md:text-6xl font-extrabold tracking-tight text-gray-900 dark:text-slate-100 transition-colors">
                 <Link href="/">
                   <span className="text-denin dark:text-vivid-sky">e</span>-Papirus
