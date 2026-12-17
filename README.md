@@ -270,9 +270,7 @@ Authorization: Bearer <seu_token_jwt_aqui>
 ## Desenvolvedores
 
 - [Alan](https://github.com/alan-santosBS)
-- [Camilla](https://github.com/cabarros3)
 - [Dayvson](https://github.com/Devs097518)
-- [João Vitor](https://github.com/vitorcorreiia)
 - [Luhan](https://github.com/luhanfelipe)
 - [Luisa](https://github.com/luisavmf0)
 - [Yuri](https://github.com/yuriceleste)
